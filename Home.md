@@ -1,7 +1,7 @@
 Introduction
 
 
-As we enter the digital era that is now commonly called the Fourth Industrial Revolution, we see businesses, from the sole proprietorship to large-scale companies, changing their business processes in order to adapt. The World Economic Forum recognizes the Fourth Industrial Revolution as "a new era that builds and extends the impact of digitization in new and unanticipated ways." Companies are shifting from the "people-intensive process" that requires a high degree of human interaction and intervention towards a more "Integration-intensive process" where the focus is automating processes that integrate systems and applications. 
+As we enter the digital era that is now commonly called the Fourth Industrial Revolution, we see businesses, from the small to large-scale companies, changing their business processes in order to adapt. The World Economic Forum recognizes the Fourth Industrial Revolution as "a new era that builds and extends the impact of digitization in new and unanticipated ways." Companies are shifting from the "people-intensive process" that requires a high degree of human interaction and intervention towards a more "Integration-intensive process" where the focus is automating processes that integrate systems and applications. 
 
 To a lot of businesses, be it small and large alike, the digitalization of processes in the Workflow system is becoming the path to survival in the fast and ever-changing digital environment. By following this path, the Company aims to increase efficiency, speed, and accuracy in the work process. The digitalization of business processes also enables companies to gather data and use these data as leverage for business optimization and, possibly, new business models. 
 
@@ -10,8 +10,48 @@ Such is the case of this group's project on e-Retail for a Bakeshop that has see
 User Story
 
 
-Bakeshop AAA is a bakery that started as a hobby by a family who simply loves to bake. The family always brought their bake goodies to a potluck whenever there are gatherings or parties with friends or relatives. Suddenly, they keep getting orders from friends and relatives for birthday, anniversaries and other special occasions. The family realized that they have developed a growing network of customers because of the referrals from satisfied customers. And so, they have decided to open a small store in their village. The store was successful. Then, from one store, it grew to another store in another village, then branched out to another store in the city. 
-One day, one loyal customer asked to order the baked goodies in bulk for an office event. Bakeshop AAA willingly obliged. This gave Bakeshop AAA the idea to expand its business model and added catering as part of its service. The demand for catering gained momentum. During this time, Bakeshop AAA still took catering orders the traditional way, that is by taking the orders either by in-store visit or via telephone call from the client. It was getting difficult to keep up with the increasing orders for catering events. Bakeshop AAA would like to keep the overhead costs at a reasonable level and so they kept a very prudent approach when it comes to cost management. They would like to be able to increase their efficiency and be able to cope up with the orders but without the cost of adding personnel. And so, they looked into the digitalization of the business process by having an online store that will cater to bulk orders for corporate and special events.
+As a Shop Assistant user
+
+
+When processing an order
+
+
+I want to be able to click on the Basket/Cart and verify the details of the order
+
+
+As a Baker user
+
+
+When preparing an order
+
+
+I want to be able to check if the required ingredients are available
+
+
+
+As a Logistics Manager user
+
+
+When preparing the Baked goods
+
+
+I want to be able to see any discrepancy in the order and alert the Baker
+
+
+
+As a Shop Assistant user
+
+
+When processing the payment
+
+
+I want to be able to select the payment method
+
+
+
+
+
+
 
 The "As-Is" process
 
