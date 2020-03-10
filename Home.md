@@ -25,7 +25,7 @@ As a Baker user
 When preparing an order
 
 
-I want to be able to check if the required ingredients are available
+I want to be able to check if the required ingredients are available so that I can raise a Purchase order for the missing ingredients
 
 
 
@@ -35,7 +35,7 @@ As a Logistics Manager user
 When preparing the Baked goods
 
 
-I want to be able to see any discrepancy in the order and alert the Baker
+I want to be able to see any discrepancy in the order so that I can alert the Baker for the missing items in the order
 
 
 
@@ -45,7 +45,7 @@ As a Shop Assistant user
 When processing the payment
 
 
-I want to be able to select the payment method
+I want to be able to select the payment method and issue a receipt to the customer
 
 
 
