@@ -16,7 +16,9 @@ I want to be able to click on the Basket/Cart and verify the details of the orde
 
 
 As a Baker user 
+
 When preparing an order 
+
 I want to be able to check if the required ingredients are available so that I can raise a Purchase order for the missing ingredients
 
 As a Shop Assistant user
