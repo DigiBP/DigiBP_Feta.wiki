@@ -10,9 +10,7 @@ Such is the case of this group's project on E-Retail for a small local bakery, w
 User Story
 
 
-* As a Shop Assistant user
-* When processing an order
-* I want to be able to click on the Basket/Cart and verify the details of the order
+As a Shop Assistant user      When processing an order     I want to be able to click on the Basket/Cart and verify the details of the order
 
 
 * As a Baker user
