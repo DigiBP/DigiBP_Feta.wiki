@@ -10,18 +10,20 @@ Such is the case of this group's project on E-Retail for a small local bakery, w
 User Story
 
 
-As a Shop Assistant user      When processing an order     I want to be able to click on the Basket/Cart and verify the details of the order
+As a Shop Assistant user      
+When processing an order     
+I want to be able to click on the Basket/Cart and verify the details of the order
 
 
-* As a Baker user
-* When preparing an order
-* I want to be able to check if the required ingredients are available so that I can raise a Purchase order for the missing ingredients
+As a Baker user
+When preparing an order
+I want to be able to check if the required ingredients are available so that I can raise a Purchase order for the missing ingredients
 
 
 
-* As a Shop Assistant user
-* When processing the payment
-* I want to be able to select the payment method and issue a receipt to the customer
+As a Shop Assistant user
+When processing the payment
+I want to be able to select the payment method and issue a receipt to the customer
 
 
 
