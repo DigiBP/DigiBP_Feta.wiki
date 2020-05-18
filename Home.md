@@ -3,6 +3,7 @@
 ### Table of Contents
 - [Introduction](#introduction)
 - [AS-IS Process](#as-is-process)
+  - [Digitalisation Potentials](#digitalisation-potentials)
 - [TO-BE Process](#to-be-process)
 
 ### Introduction
@@ -39,7 +40,7 @@ Once the dialogue with the customer has ended, the shop assistant forwards the o
 
 Once the goods are baked, the logistics manager will then prepare the goods for packing. He must first make a check if the items baked match those that were ordered by the customer by comparing the order form with the actual baked goods. If there are no discrepancies, he will proceed to pack the goods. If there is a discrepancy, he will inform the Baker. Once again, the Baker will check the following: if he has a finished product on the stock of the missing item from the order, or if he has enough ingredients to bake the missing item from the order. Once the missing item is fulfilled, the Logistics Manager will make one final check before packing. Once packed, the Logistics Manager will endorse the order to the Shop assistant if the arrangement is a pick-up, or, the Logistics Manager will deliver the goods if the arrangement is delivered on the customer's site. If it is a pick-up, the customer will arrive at the store and pays for the order. The shop assistant receives and processes the payment by preparing a Receipt and will then handover the order to the customer. After handing over the order to the customer, the shop assistant will update the order form by attaching a copy of the receipt and stamping on the form "Delivered".  If, however, the order is delivered on the customer's site, the Logistics Manager will receive and process the payment by preparing a Receipt upon delivery. Upon reaching the shop, the Logistics Manager will hand over the copy of the receipt and the order form to the shop assistant. The shop assistant will attach the receipt to the order form and stamp it delivered. 
 
-#### Digitalisation potentials
+#### Digitalisation Potentials
 
 Here we can provide a short overview of discovered parts that we that can be digitalized
 
