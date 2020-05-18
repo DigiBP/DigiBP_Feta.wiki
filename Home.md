@@ -31,7 +31,7 @@ I want to be able to select the payment method and issue a receipt to the custom
 
 Here we see a picture of the to-be process:
 
-![AS-IS Process](https://github.com/DigiBP/DigiBP_Feta/tree/master/src/main/resources/images/AS-IS.png "AS-IS Process")  
+![AS-IS Process](https://github.com/DigiBP/DigiBP_Feta/tree/master/src/main/resources/images/AS-IS-V2.png "AS-IS Process")  
 
 First of all, the customer arrives in the bakery. The shop assistant greets the customer and asks for the order. The customer informs the shop assistant that he/she is looking to place an order for an event. The shop assistant takes the order by filling out a form. Once completed, it is checked the order with the customer to avoid any mistakes. The shop assistant informs the customer that the order will be ready in 3 days. Finally, the customer informs the shop assistant whether the order will be pick-up at the bakery, or shall be delivered to the customer address or desired premise. The payment terms are C.O.D - Cash on delivery.
 
