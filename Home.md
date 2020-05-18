@@ -2,8 +2,8 @@
 
 ### Table of Contents
 - [Introduction](#introduction)
-- [AS-IS Process] (#AS-IS Process)
-- [TO-BE Process] (#TO-BE Process)
+- [AS-IS Process](#as-is process)
+- [TO-BE Process](#to-be process)
 
 ### Introduction
 
