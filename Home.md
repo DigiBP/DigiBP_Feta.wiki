@@ -6,11 +6,13 @@
   - [Digitalisation Potentials](#digitalisation-potentials)
 - [TO-BE Process](#to-be-process)
   - [Main Process](#main-process)
+    - [Data storage](#data-storage)
     - [Order Validation](#order-validation)
     - [Chatbot](#chatbot)
   - [Sub Processes](#sub-processes)
     - [Reserve Ingredients](#reserve-ingredients)
     - [Reorder Stock](#reorder-stock)
+      - [Determine if reorder required](#determine-if-reorder-required)
 
 ### Introduction
 
@@ -64,6 +66,11 @@ Once the orders baked, the process will proceed to the checking step. This is a 
 
 description of main process
 
+##### Data storage
+
+-brief description of the google sheet and the integromat data stores
+
+
 ##### Order Validation
 
 show the dmn table here
@@ -76,4 +83,29 @@ Describe main functionalities of the chatbot
 
 ##### Reserve Ingredients
 
+The subprocess to reserve the required ingredients to fulfil the order is displayed in the Figure below:
+
+![Reserve Ingredients](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-ReserveStock.png "Reserve Ingredients")
+
+-Description of the process with the inputs/outputs etc.
+
+
 ##### Reorder Stock
+
+Image:
+
+![Reorder Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-ReserveStock.png "Reorder Stock")
+
+-Description of the process with the inputs/outputs etc.
+
+###### Determine if reorder required
+
+The decision if a reorder is required is depicted in the following figure:
+
+![Determine if reorder required](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-DMN-ReorderStock_1.PNG "Determine if reorder required")
+
+And possible outputs:
+
+![Determine if reorder required](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-DMN-ReorderStock_2.PNG "Determine if reorder required")
+
+
