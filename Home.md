@@ -1,7 +1,7 @@
 # Digitalisation of Business Processes - SS20
 
 ### Table of Contents
-- [Introduction] (#introduction)
+- [Introduction](#introduction)
 - [AS-IS Process] (#AS-IS Process)
 - [TO-BE Process] (#TO-BE Process)
 
