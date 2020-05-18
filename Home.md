@@ -5,6 +5,12 @@
 - [AS-IS Process](#as-is-process)
   - [Digitalisation Potentials](#digitalisation-potentials)
 - [TO-BE Process](#to-be-process)
+  - [Main Process](#main-process)
+    - [Order Validation](#order-validation)
+    - [Chatbot](#chatbot)
+  - [Sub Processes](#sub-processes)
+    - [Reserve Ingredients](#reserve-ingredients)
+    - [Reorder Stock](#reorder-stock)
 
 ### Introduction
 
@@ -52,4 +58,22 @@ In the order preparation process, the workflow engine will also determine whethe
 
 A raw material inventory check runs parallel to the task of validating the ingredients to determine the level of available raw material in stock. The consumption of the raw materials will be calculated in order to determine the reorder point for the raw materials. Once the inventory level of a raw material reaches the reorder point, a purchase order will be triggered to raise an order with the nominated supplier. In this way, the company is able to maintain an inventory stock level that will continue to support production.
 
-Once the orders baked, the process will proceed to the checking step. This is a manual task that will be performed by the Logistics Manager as he will reconcile the items baked with the items ordered. If there is a discrepancy, the Logistics Manager will alert the Baker. If there's no discrepancy, the Logistics Manager will proceed to pack the order for delivery.  As stated in the "As-is" process, there are two delivery options: pick-up at the store or delivery to the customer's site. If the option is to deliver to the customer's site, the Logistics Manager will bring the order to the customer and process the payment on site. The payment option available is COD or Cash on delivery. But for an in-store pick-up option, the payment options available are Cash or by credit card. An official receipt will be issued at both delivery options to signify that the order is fulfilled and paid. 
+Once the orders baked, the process will proceed to the checking step. This is a manual task that will be performed by the Logistics Manager as he will reconcile the items baked with the items ordered. If there is a discrepancy, the Logistics Manager will alert the Baker. If there's no discrepancy, the Logistics Manager will proceed to pack the order for delivery.  As stated in the "As-is" process, there are two delivery options: pick-up at the store or delivery to the customer's site. If the option is to deliver to the customer's site, the Logistics Manager will bring the order to the customer and process the payment on site. The payment option available is COD or Cash on delivery. But for an in-store pick-up option, the payment options available are Cash or by credit card. An official receipt will be issued at both delivery options to signify that the order is fulfilled and paid.
+
+#### Main Process
+
+description of main process
+
+##### Order Validation
+
+show the dmn table here
+
+##### Chatbot
+
+Describe main functionalities of the chatbot
+
+#### Sub Processes
+
+##### Reserve Ingredients
+
+##### Reorder Stock
