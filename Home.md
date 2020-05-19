@@ -87,8 +87,7 @@ The subprocess to reserve the required ingredients to fulfil the order is displa
 
 ![Reserve Ingredients](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-ReserveStock.png "Reserve Ingredients")
 
--Description of the process with the inputs/outputs etc.
-
+As input to the subprocess the order ID of the current order. The first task, Convert Shopping Basket to Ingredients List, uses this ID to retrive the required quantities of sandwiches, croissants, and pasteries from the Integromat data store. This is done with the Integromat Webhook call shown in "LINK TO INTEGROMAT SCENARIO". The outputs, meaning the required quantities of the five ingredients, are used as input for second task, Reserve Ingredients in Stock. This task again triggers a Integromat Webhook call ("LINK TO INTEGROMAT SCENARIO"), reducing the quantities in the Stock database (Integromat Data store). Once completed, the required ingredients have been removed from the stock and are reserved to fullfill the order, and the subprocess ends.
 
 ##### Reorder Stock
 
