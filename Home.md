@@ -14,6 +14,16 @@
      - [Order Validation](#order-validation)
      - [Determine if reorder required](#determine-if-reorder-required)
    - [Integromat Webhooks](#integromat-webhooks)
+     - [Listening for new orders](#listening-for-new-orders)
+     - [Get order details and send confirmation](#get-order-details-and-send-confirmation)
+     - [Update issue list](#update-issue-list)
+     - [Get Order Valid State](#get-order-valid-state)
+     - [Add Order to Database](#add-order-to-database)
+     - [Convert Shopping Basket to Ingredients List](#convert-shopping-basket-to-ingredients-list)
+     - [Reserve Ingredients in Stock](#reserve-ingredients-in-stock)
+     - [Get Stock levels](#get-stock-levels)
+     - [Update Stock levels](#update-stock-levels)
+     - [Mark order as complete](#mark-order-as-complete)
    - [Chatbot](#chatbot)
 - [Further Improvement Potentials](#further-improvement-potentials)
 
@@ -130,6 +140,28 @@ The second figure shows possible outputs from the decision table. In every situa
 Importantly to mention hereby, is the fact that only five ingredients are managed within our stock database. Therefore, the number of rules in the decision table remains rather small. In a real-world situation however, a stock database can contain 100+ ingredients. As a result, the decision table would have to contain an extremely high number of rules. Usually in this situation an ERP / Rule-based system is used to automate this part. The decision table developed in this situation is therefore simply a proof of concept on how it could work, but is not really suitable for real-world scenarios.
 
 #### Integromat Webhooks
+
+##### Listening for new orders
+
+##### Get order details and send confirmation
+
+##### Update issue list
+
+##### Get Order Valid state
+
+##### Add Order to Database
+
+##### Convert Shopping Basket to Ingredients List
+
+##### Reserve Ingredients in Stock
+
+##### Get Stock levels
+
+
+
+##### Update Stock levels
+
+##### Mark order as complete
 
 #### Chatbot
 
