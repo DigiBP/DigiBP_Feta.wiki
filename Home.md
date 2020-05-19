@@ -6,7 +6,7 @@
 - Use lots of pictures (as our coach said, visualizations are preferred over long text passages). Upload the pictures to src/main/resources/images and check existing chapters to see how to add them to the wiki.
 
 ### Table of Contents
-- [Introduction](#1-Introduction)
+- [Introduction](1-Introduction)
 - [AS-IS Process](#as-is-process)
   - [Digitalisation Potentials](#digitalisation-potentials)
 - [TO-BE Process](#to-be-process)
