@@ -123,7 +123,7 @@ A total of 32 rules were created, covering all possible situations in which betw
 
 ![Determine if reorder required](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-DMN-ReorderStock_1.PNG "Determine if reorder required")
 
-The second figure shows possible outputs from the decision table. In every situation, a total of six variables are generated as output. The first one (Reorder?) determines if a reorder is necessary (used for the process flow within the subprocess [Reorder Stock](#reorder-stock). This is always true when it is necessary to reorder an ingredient. The other five variables are linked to the five ingredients, specificing whether the ingredient has to be reordered.
+The second figure shows possible outputs from the decision table. In every situation, a total of six variables are generated as output. The first one (_Reorder?_) determines if a reorder is necessary (used for the process flow within the subprocess [Reorder Stock](#reorder-stock). This is always true when it is necessary to reorder an ingredient. The other five variables are linked to the five ingredients, specificing whether the ingredient has to be reordered.
 
 ![Determine if reorder required](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-DMN-ReorderStock_2.PNG "Determine if reorder required")
 
@@ -151,7 +151,7 @@ The ID of the specific order is required as input to the Webhook. An example is 
 
 ![Convert Order to Ingredient Quantities](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetIngredientQuantities_Input.PNG "Get Ingredient Quantities - Integromat Scenario")
 
-In a first step the quantities of sandwiches, croissants, and pasteries are retrieved from the order database ([Orders](#orders)). Secondly, the ingredients list is retrieved from Google Sheets (GOOGLE SHEETS). There is no filter set, as all ingredients from the list must be considered. As output for the Webhook response, an array is created and converted to JSON. The array contains a list, containing two variables, for each ingredient type. The first variable (_ingredient_) determine the type of ingredient, and the second one (_quantitiy_) specifies the quantity required to fullfill the order. This quantitiy is calculated with the following formula:
+In a first step the quantities of sandwiches, croissants, and pasteries are retrieved from the order database ([Orders](#orders)). Secondly, the ingredients list is retrieved from Google Sheets ([Ingredient List](#ingredient-list)). There is no filter set, as all ingredients from the list must be considered. As output for the Webhook response, an array is created and converted to JSON. The array contains a list, containing two variables, for each ingredient type. The first variable (_ingredient_) determine the type of ingredient, and the second one (_quantitiy_) specifies the quantity required to fullfill the order. This quantitiy is calculated with the following formula:
 
 - quantity per unit * quantity of the order
 
