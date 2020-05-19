@@ -153,6 +153,26 @@ Importantly to mention hereby, is the fact that only five ingredients are manage
 
 ##### Convert Order to Ingredient Quantities
 
+Once the order has been added to the database and is ready to be fullfilled the first step is to calculate the amount of ingredients required. This is done by the following Integromat Scenario:
+
+![Convert Order to Ingredient Quantities](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetIngredientQuantities.PNG "Get Ingredient Quantities - Integromat Scenario")
+
+The ID of the specific order is required as input to the Webhook. An example is shown below using Postman:
+
+![Convert Order to Ingredient Quantities](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetIngredientQuantities_Input.PNG "Get Ingredient Quantities - Integromat Scenario")
+
+In a first step the quantities of sandwiches, croissants, and pasteries are retrieved from the order database (LINK TO DATABASE). Secondly, the ingredients list is retrieved from Google Sheets (GOOGLE SHEETS). There is no filter set, as all ingredients from the list must be considered. As output for the Webhook response, an array is created and converted to JSON. The array contains a list, containing two variables, for each ingredient type. The first variable (_ingredient_) determine the type of ingredient, and the second one (_quantitiy_) specifies the quantity required to fullfill the order. This quantitiy is calculated with the following formula:
+
+- quantity per unit * quantity of the order
+
+To avoid multiplying every ingredient with the quantity of sandwiches, croissants, and pasteries, _IF()_ statements were combined. For ingredients which apply to all products, the total sum is used as multiplier. The _IF()_ statements are visualized in the Figure below:
+
+![Convert Order to Ingredient Quantities](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetIngredientQuantities_Array.PNG "Get Ingredient Quantities - Integromat Scenario")
+
+An example of the Webhook response is demonstrated below using Postman:
+
+![Convert Order to Ingredient Quantities](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetIngredientQuantities_Output.PNG "Get Ingredient Quantities - Integromat Scenario")
+
 ##### Reserve Ingredient Quantities in Stock
 
 Once the required quantities of each ingredient to fullfill the order has been calculated by the Integromat Scenario [Convert Order to Ingredients Quantities](#convert-order-to-ingredient-quantities), the next step is to reserve these quantities from the stock to avoid conflicts. This is done by using the scenario depicted below:
