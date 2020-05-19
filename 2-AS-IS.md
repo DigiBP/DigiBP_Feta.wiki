@@ -1,3 +1,7 @@
+### Table of Contents
+- [AS-IS Process](#as-is-process)
+  - [Digitalisation Potentials](#digitalisation-potentials)
+
 ### AS-IS Process
 
 Here we see a picture of the to-be process:
