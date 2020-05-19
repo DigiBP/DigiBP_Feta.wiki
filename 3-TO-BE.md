@@ -110,9 +110,11 @@ A further step towards digitalization would be to completely automate the stock 
 
 ###### Ingredient Stock
 
-The ingredient stock contains the current stock levels of all ingredients. The data store consists of one table with the following structure: -ADD model here-
+The ingredient stock contains the current stock levels of all ingredients. The data store consists of one table with the following structure:
 
-As proof-of-concept only five different ingredient types are used:
+![Ingredient Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-IngredientStock_ERD.PNG "Integromat - IngredientStock Data Store ERD")
+
+As already mentioned in [TO-BE Process](#to-be-process), as proof-of-concept only five different ingredient types are used:
 
 - Ham
 - Butter
