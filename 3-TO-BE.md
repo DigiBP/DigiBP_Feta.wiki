@@ -31,7 +31,26 @@
 
 ### TO-BE process
 
-*REWORK*
+In the “TO-BE” process, many digitalisation aspects, as discussed in (Chapter as-is) are introduced. Instead of manually receiving the order from the customer, orders are now placed on a web shop. To keep it simple, the decision was made to offer three different products:
+
+-	Sandwich
+-	Croissant
+-	Pastry
+
+The customer enters the desired amounts of each product, customer information, preferred fulfilment (pickup or delivery), and fulfilment date. Once the order has been submitted by the customer, the process workflow engine is initiated. The order is first checked for validity and if compliant, added to the order database. If the order is invalid, a chatbot is initiated to assist the user in modifying or cancelling the order.
+For all valid orders, the necessary ingredients required are reserved in the stock database. As proof-of-concept only the following five ingredients are used:
+
+-	Ham
+-	Butter
+-	Salt
+-	Sugar
+-	Flower
+
+Once these stocks have been reserved and removed from the stock database, the baker is notified to prepare the goods. When the goods are prepared, there are two possible ways to proceed. If the customer will pick up the order at the store, the products are kept at the bakery. If they should be delivered to a specified address, the good will be prepared for the delivery. Once contact with the customer has been established, either at the bakery or upon arrival at the delivery location, the payment is made, and the goods handed over to the customer. Upon completion, an automated task marks the order as completed and the whole process ends.
+
+Every week, a subprocess is run automatically, determining whether stock quantities of the ingredients need to be reordered. If this is the case, a manual task is created for the shop assistant to order new ingredients. When the goods have been received, a task updates the stock levels automatically.
+
+*OLD*
 
 In the "To-be" process, the manual process for receiving the order will be replaced by an eShop, where the client can place their order by filling in a web form with the customer information such as name, address, contact number, as well as the order details: type pastry and quantity of order. When the order is submitted, the workflow engine receives the order which then registers the Order. This registration of the order triggers an order confirmation that will be sent to the client.  The order will go through a validation process where a decision rule will apply as to the minimum order quantity (MOQ) that will define the applicable lead time as per order quantity. If the order does not meet the MOQ,  communication will be sent to the client.  If the quantity is not adjusted, the order will be considered as void, thus, it will be deleted. Once the order is adjusted by the client to meet the MOQ, the order will proceed for preparation. 
 
