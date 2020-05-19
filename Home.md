@@ -1,5 +1,9 @@
 # Digitalisation of Business Processes - SS20
 
+## TYPOGRAPHIC CONVENTIONS (TO-BE REMOVED ONCE THE WIKI IS COMPLETE)
+- database/google sheet attributes, process task name, variables, etc. = ITALIC (add a underscore before/after the word)
+- Use links to reference to other chapters (check the subprocess chapters to see how its done)
+
 ### Table of Contents
 - [Introduction](#introduction)
 - [AS-IS Process](#as-is-process)
