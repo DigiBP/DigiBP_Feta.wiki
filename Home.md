@@ -165,7 +165,9 @@ No input is required when calling the webhook. The data store tool simply retrie
 
 ![Get Stock Levels](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetStockLevels_Array.PNG "Array Aggregator - Integromat Scenario")
 
+The webhook response from the scenario is demonstrated using Postman in the image below:
 
+![Get Stock Levels](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetStockLevels_Response.PNG "Response - Integromat Scenario")
 
 ##### Update Stock levels
 
