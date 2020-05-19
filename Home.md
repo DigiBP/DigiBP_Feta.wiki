@@ -101,12 +101,18 @@ A further step towards digitalization would be to completely automate the stock 
 
 ###### Determine if reorder required
 
-The decision if a reorder is required is depicted in the following figure:
+In order to determine whether a reorder is necessary a decision table was created. For each of the five ingredients (ham, butter, salt, sugar, flower) a threshold level was defined:
+
+- Ham: 5000 g
+- Butter: 10'000 g
+- Salt: 8000 g
+- Sugar: 9000 g
+- Flower: 10000 g
+
+A total of 32 rules were created, covering all possible situations in which between 0 and all five ingredients need to be reordered. An example of the first few rules are shown in the figure below:
 
 ![Determine if reorder required](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-DMN-ReorderStock_1.PNG "Determine if reorder required")
 
-And possible outputs:
+The second figure shows possible outputs from the decision table. In every situation, a total of six variables are generated as output. The first one (Reorder?) determines if a reorder is necessary (used for the process flow within the subprocess [Reorder Stock](#reorder-stock). This is always true when it is necessary to reorder an ingredient. The other five variables are linked to the five ingredients, specificing whether the ingredient has to be reordered.
 
 ![Determine if reorder required](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-DMN-ReorderStock_2.PNG "Determine if reorder required")
-
-
