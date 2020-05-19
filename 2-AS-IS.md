@@ -4,6 +4,8 @@
 
 ### AS-IS Process
 
+*REWORK*
+
 Here we see a picture of the to-be process:
 
 ![AS-IS Process](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/AS-IS.png "AS-IS Process")
