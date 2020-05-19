@@ -139,7 +139,7 @@ The ID of the specific order is required as input to the Webhook. An example is 
 
 ![Convert Order to Ingredient Quantities](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetIngredientQuantities_Input.PNG "Get Ingredient Quantities - Integromat Scenario")
 
-In a first step the quantities of sandwiches, croissants, and pasteries are retrieved from the order database (LINK TO DATABASE). Secondly, the ingredients list is retrieved from Google Sheets (GOOGLE SHEETS). There is no filter set, as all ingredients from the list must be considered. As output for the Webhook response, an array is created and converted to JSON. The array contains a list, containing two variables, for each ingredient type. The first variable (_ingredient_) determine the type of ingredient, and the second one (_quantitiy_) specifies the quantity required to fullfill the order. This quantitiy is calculated with the following formula:
+In a first step the quantities of sandwiches, croissants, and pasteries are retrieved from the order database ([Orders](#orders)). Secondly, the ingredients list is retrieved from Google Sheets (GOOGLE SHEETS). There is no filter set, as all ingredients from the list must be considered. As output for the Webhook response, an array is created and converted to JSON. The array contains a list, containing two variables, for each ingredient type. The first variable (_ingredient_) determine the type of ingredient, and the second one (_quantitiy_) specifies the quantity required to fullfill the order. This quantitiy is calculated with the following formula:
 
 - quantity per unit * quantity of the order
 
