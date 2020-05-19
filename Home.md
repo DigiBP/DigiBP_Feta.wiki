@@ -91,9 +91,13 @@ As input to the subprocess the order ID of the current order. The first task, Co
 
 ##### Reorder Stock
 
-Image:
+To prevent our stock from running low, every Thursday night a further subprocess is run, comparing the current stock levels with defined thresholds. If the levels of certain ingredients fall beneth the treshholds, a user task is triggered to reorder these. Once the stocks have been received, a webhook call updates the stock levels in the database and the subprocess ends. The process is visualized in the figure below: 
 
-![Reorder Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-ReserveStock.png "Reorder Stock")
+![Reorder Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-ReorderStock.png "Reorder Stock")
+
+Once the process is triggered based on the timer event, the first task, Get Current Stock Levels, uses an Integromat Webhook call ("LINK TO INTEGROMAT") to retrieve all current stock levels of the five ingredients in the stock database. The outputs, meaning the five ingredient levels, are used as input for the second task, Determine if reorder necessary, which contains a decision table ("LINK TO DECISION TABLE"). The output variable reorderRequired from the decision table, specifies the next step within the subprocess. If no reorder is required, the subprocess ends. If a reorder is necessary, a user task is triggered, displaying a form with the ingredients and the required quantities to reorder. Once the user has ordered and received the ingredients, the task is marked as complete. In a last step, the task Update Stock levels, updates the stock database by adding the new quantities which were reordered. The inputs to this task are again the outputs from the decision table.
+
+A further step towards digitalization would be to completely automate the stock reordering process. However, as this subprocess operates within a small local bakery, it is expected that ingredients are purchased locally from small companies or farms which are not fully digitalized. Therefore, the decision was made to keep this as user task.
 
 -Description of the process with the inputs/outputs etc.
 
