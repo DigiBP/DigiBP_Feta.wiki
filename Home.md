@@ -10,7 +10,7 @@
 - [AS-IS Process](2-AS-IS/#as-is-process)
   - [Digitalisation Potentials](2-AS-IS/#digitalisation-potentials)
 - [TO-BE Process](3-TO-BE/#to-be-process)
-  - [Main Process](#main-process)
+  - [Main Process](3-TO-BE/#main-process)
   - [Sub Processes](#sub-processes)
     - [Reserve Ingredients](#reserve-ingredients)
     - [Reorder Stock](#reorder-stock)
