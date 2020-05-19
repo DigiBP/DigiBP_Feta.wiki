@@ -110,7 +110,7 @@ A further step towards digitalization would be to completely automate the stock 
 
 ###### Ingredient Stock
 
-The ingredient stock contains the current stock levels of all ingredients. The data store consists of one table with the following structure:
+The ingredient stock contains the current stock levels of all ingredients. The data store consists of one table with the following structure: -ADD model here-
 
 As proof-of-concept only five different ingredient types are used:
 
