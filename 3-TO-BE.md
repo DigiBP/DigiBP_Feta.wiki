@@ -6,6 +6,10 @@
     - [Reorder Stock](#reorder-stock)
    - [Data Storage](#data-storage)
      - [Google Sheets](#google-sheets)
+       - [Incoming Orders](#incoming-orders)
+       - [Lukas 1(chatbot)](#lukas-1(chatbot))
+       - [Lukas 2(chatbot)](#lukas-2(chatbot))
+       - [Ingredient List](#ingredient-list)
      - [Integromat Data Stores](#integromat-data-stores)
        - [Orders](#orders)
        - [Ingredient Stock](#ingredient-stock)
@@ -70,6 +74,14 @@ A further step towards digitalization would be to completely automate the stock 
 ##### Google Sheets
 
 -brief description of the google sheet
+
+###### Incoming Orders
+
+###### Lukas 1(chatbot)
+
+###### Lukas 2(chatbot)
+
+###### Ingredient List
 
 ##### Integromat Data stores
 
