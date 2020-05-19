@@ -13,6 +13,7 @@
     - [Reserve Ingredients](#reserve-ingredients)
     - [Reorder Stock](#reorder-stock)
       - [Determine if reorder required](#determine-if-reorder-required)
+- [Further Improvement Potentials](#further-improvement-potentials)
 
 ### Introduction
 
@@ -116,3 +117,9 @@ A total of 32 rules were created, covering all possible situations in which betw
 The second figure shows possible outputs from the decision table. In every situation, a total of six variables are generated as output. The first one (Reorder?) determines if a reorder is necessary (used for the process flow within the subprocess [Reorder Stock](#reorder-stock). This is always true when it is necessary to reorder an ingredient. The other five variables are linked to the five ingredients, specificing whether the ingredient has to be reordered.
 
 ![Determine if reorder required](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-DMN-ReorderStock_2.PNG "Determine if reorder required")
+
+Importantly to mention hereby, is the fact that only five ingredients are managed within our stock database. Therefore, the number of rules in the decision table remains rather small. In a real-world situation however, a stock database can contain 100+ ingredients. As a result, the decision table would have to contain an extremely high number of rules. Usually in this situation an ERP / Rule-based system is used to automate this part. The decision table developed in this situation is therefore simply a proof of concept on how it could work, but is not really suitable for real-world scenarios. 
+
+### Further Improvement Potentials
+
+- here we can mention something about process mining to find performance bottlenecks and improvement potentials.
