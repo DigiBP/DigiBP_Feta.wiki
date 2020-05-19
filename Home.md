@@ -6,13 +6,15 @@
   - [Digitalisation Potentials](#digitalisation-potentials)
 - [TO-BE Process](#to-be-process)
   - [Main Process](#main-process)
-    - [Data storage](#data-storage)
-    - [Order Validation](#order-validation)
-    - [Chatbot](#chatbot)
   - [Sub Processes](#sub-processes)
     - [Reserve Ingredients](#reserve-ingredients)
     - [Reorder Stock](#reorder-stock)
-      - [Determine if reorder required](#determine-if-reorder-required)
+   - [Data Storage](#data-storage)
+   - [Decision tables](#decision-tables)
+     - [Order Validation](#order-validation)
+     - [Determine if reorder required](#determine-if-reorder-required)
+   - [Integromat Webhooks](#integromat-webhooks)
+   - [Chatbot](#chatbot)
 - [Further Improvement Potentials](#further-improvement-potentials)
 
 ### Introduction
@@ -51,7 +53,7 @@ Once the goods are baked, the logistics manager will then prepare the goods for 
 
 #### Digitalisation Potentials
 
-Here we can provide a short overview of discovered parts that we that can be digitalized
+Here we can provide a short overview of discovered parts that can be digitalized
 
 ### TO-BE process
 
@@ -65,20 +67,11 @@ Once the orders baked, the process will proceed to the checking step. This is a 
 
 #### Main Process
 
-description of main process
-
-##### Data storage
-
--brief description of the google sheet and the integromat data stores
-
+description of main process.
 
 ##### Order Validation
 
 show the dmn table here
-
-##### Chatbot
-
-Describe main functionalities of the chatbot
 
 #### Sub Processes
 
@@ -100,7 +93,23 @@ Once the process is triggered based on the timer event, the first task, Get Curr
 
 A further step towards digitalization would be to completely automate the stock reordering process. However, as this subprocess operates within a small local bakery, it is expected that ingredients are purchased locally from small companies or farms which are not fully digitalized. Therefore, the decision was made to keep this as user task.
 
-###### Determine if reorder required
+#### Data storage
+
+-brief description of the google sheet and the integromat data stores
+
+##### Google Sheets
+
+-brief description of the google sheet
+
+##### Integromat Data stores
+
+-brief description of the 2 integromat data stores
+
+#### Decision tables
+
+##### Order Validation
+
+##### Determine if reorder required
 
 In order to determine whether a reorder is necessary a decision table was created. For each of the five ingredients (ham, butter, salt, sugar, flower) a threshold level was defined:
 
@@ -118,7 +127,13 @@ The second figure shows possible outputs from the decision table. In every situa
 
 ![Determine if reorder required](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-DMN-ReorderStock_2.PNG "Determine if reorder required")
 
-Importantly to mention hereby, is the fact that only five ingredients are managed within our stock database. Therefore, the number of rules in the decision table remains rather small. In a real-world situation however, a stock database can contain 100+ ingredients. As a result, the decision table would have to contain an extremely high number of rules. Usually in this situation an ERP / Rule-based system is used to automate this part. The decision table developed in this situation is therefore simply a proof of concept on how it could work, but is not really suitable for real-world scenarios. 
+Importantly to mention hereby, is the fact that only five ingredients are managed within our stock database. Therefore, the number of rules in the decision table remains rather small. In a real-world situation however, a stock database can contain 100+ ingredients. As a result, the decision table would have to contain an extremely high number of rules. Usually in this situation an ERP / Rule-based system is used to automate this part. The decision table developed in this situation is therefore simply a proof of concept on how it could work, but is not really suitable for real-world scenarios.
+
+#### Integromat Webhooks
+
+#### Chatbot
+
+Describe main functionalities of the chatbot
 
 ### Further Improvement Potentials
 
