@@ -7,9 +7,9 @@
 
 ### Table of Contents
 - [Introduction](1-Introduction/#introduction)
-- [AS-IS Process](#as-is-process)
-  - [Digitalisation Potentials](#digitalisation-potentials)
-- [TO-BE Process](#to-be-process)
+- [AS-IS Process](2-AS-IS/#as-is-process)
+  - [Digitalisation Potentials](2-AS-IS/#digitalisation-potentials)
+- [TO-BE Process](3-TO-BE/#to-be-process)
   - [Main Process](#main-process)
   - [Sub Processes](#sub-processes)
     - [Reserve Ingredients](#reserve-ingredients)
