@@ -19,8 +19,8 @@
      - [Update issue list](#update-issue-list)
      - [Get Order Valid State](#get-order-valid-state)
      - [Add Order to Database](#add-order-to-database)
-     - [Convert Shopping Basket to Ingredients List](#convert-shopping-basket-to-ingredients-list)
-     - [Reserve Ingredients in Stock](#reserve-ingredients-in-stock)
+     - [Convert Order to Ingredients Quantities](#convert-order-to-ingredient-quantities)
+     - [Reserve Ingredient Quantities in Stock](#reserve-ingredient-quantities-in-stock)
      - [Get Stock Levels](#get-stock-levels)
      - [Update Stock levels](#update-stock-levels)
      - [Mark order as complete](#mark-order-as-complete)
@@ -151,9 +151,21 @@ Importantly to mention hereby, is the fact that only five ingredients are manage
 
 ##### Add Order to Database
 
-##### Convert Shopping Basket to Ingredients List
+##### Convert Order to Ingredients Quantities
 
-##### Reserve Ingredients in Stock
+##### Reserve Ingredient Quantities in Stock
+
+Once the required quantities of each ingredient to fullfill the order has been calculated by the Integromat Scenario [Convert Order to Ingredients Quantities](#convert-order-to-ingredient-quantities), the next step is to reserve these quantities from the stock to avoid conflicts. This is done by using the scenario depicted below:
+
+![Reserve Ingredient Quantities from Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-ReserveIngredients.PNG "Reserve Ingredient Quantities - Integromat Scenario")
+
+As input to the Webhook, coming from the subprocess [Reserve Ingredients](#reserve-ingredients), is a list with all quantities required. An example is shown below using Postman.
+
+![Reserve Ingredient Quantities from Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-ReserveIngredients_Input.PNG "Reserve Ingredient Quantities - Input")
+
+This list is used to subtract the quantities from the data store. Multiple IF() statements were combined to make sure that the quantities are substracted from the corresponding ingredient level.
+
+![Reserve Ingredient Quantities from Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-ReserveIngredients_Update.PNG "Reserve Ingredient Quantities - Data store update")
 
 ##### Get Stock Levels
 
