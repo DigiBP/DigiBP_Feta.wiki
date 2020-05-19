@@ -31,7 +31,7 @@
 
 ### TO-BE process
 
-In the “TO-BE” process, many digitalisation aspects, as discussed in (Chapter as-is) are introduced. Instead of manually receiving the order from the customer, orders are now placed on a web shop. To keep it simple, the decision was made to offer three different products:
+In the “TO-BE” process, many digitalisation aspects, as discussed in [AS-IS Process](2-AS-IS/#) are introduced. Instead of manually receiving the order from the customer, orders are now placed on a web shop. To keep it simple, the decision was made to offer three different products:
 
 -	Sandwich
 -	Croissant
