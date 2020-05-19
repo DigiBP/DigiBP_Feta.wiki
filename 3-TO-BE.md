@@ -62,7 +62,7 @@ Once the orders baked, the process will proceed to the checking step. This is a 
 
 #### Main Process
 
-description of main process.
+description of main process step by step with input/throughput/output.
 
 ##### Order Validation
 
