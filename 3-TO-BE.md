@@ -57,7 +57,7 @@ The subprocess to reserve the required ingredients to fulfil the order is displa
 
 ![Reserve Ingredients](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-ReserveStock.png "Reserve Ingredients")
 
-As input to the subprocess the order ID of the current order. The first task, _Convert Shopping Basket to Ingredients List_, uses this ID to retrive the required quantities of sandwiches, croissants, and pasteries from the Integromat data store. This is done with the Integromat Webhook call shown in [Convert Order to Ingredient Quantities](#convert-order-to-ingredient-quantities). The outputs, meaning the required quantities of the five ingredients, are used as input for second task, _Reserve Ingredients in Stock_. This task again triggers an Integromat Webhook call [Reserve Ingredient Quantities in Stock](#reserve-ingredient-quantities-in-stock), reducing the quantities in the Stock database ([Ingredient Stock](#ingredient-stock)). Once completed, the required ingredients have been removed from the stock and are reserved to fullfill the order, and the subprocess ends.
+As input to the subprocess the order ID of the current order. The first task, _Convert Shopping Basket to Ingredients List_, uses this ID to retrive the required quantities of sandwiches, croissants, and pasteries from the Integromat data store. This is done with the Integromat Webhook call shown in [Convert Order to Ingredient Quantities](#convert-order-to-ingredient-quantities). The outputs, meaning the required quantities of the five ingredients, are used as input for second task, _Reserve Ingredients in Stock_. This task again triggers an Integromat Webhook call [Reserve Ingredient Quantities in Stock](#reserve-ingredient-quantities-in-stock), reducing the quantities in the Stock database ([Ingredient Stock](#ingredient-stock)). Once completed, the required ingredients have been removed from the stock and are reserved to fulfill the order, and the subprocess ends.
 
 ##### Reorder Stock
 
@@ -105,7 +105,7 @@ The image belows shows how the data store looks like once in operation:
 
 ![Ingredient Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-IngredientStock.PNG "Integromat - IngredientStock Data Store")
 
-During the process no new entries are ever created to the data store. Instead the _quantityInStock_ attribute is continuously reduced whenever quantities are removed to fullfill an order ([Reserve Ingredients](#reserve-ingredients)), or enlargened whenever the stock is replenished ([Reorder Stock](#reorder-stock)).
+During the process no new entries are ever created to the data store. Instead the _quantityInStock_ attribute is continuously reduced whenever quantities are removed to fulfill an order ([Reserve Ingredients](#reserve-ingredients)), or enlargened whenever the stock is replenished ([Reorder Stock](#reorder-stock)).
 
 #### Decision tables
 
@@ -145,7 +145,7 @@ Importantly to mention hereby, is the fact that only five ingredients are manage
 
 ##### Convert Order to Ingredient Quantities
 
-Once the order has been added to the database and is ready to be fullfilled the first step is to calculate the amount of ingredients required. This is done by the following Integromat Scenario:
+Once the order has been added to the database and is ready to be fulfilled the first step is to calculate the amount of ingredients required. This is done by the following Integromat Scenario:
 
 ![Convert Order to Ingredient Quantities](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetIngredientQuantities.PNG "Get Ingredient Quantities - Integromat Scenario")
 
@@ -153,7 +153,7 @@ The ID of the specific order is required as input to the Webhook. An example is 
 
 ![Convert Order to Ingredient Quantities](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetIngredientQuantities_Input.PNG "Get Ingredient Quantities - Integromat Scenario")
 
-In a first step the quantities of sandwiches, croissants, and pasteries are retrieved from the order database ([Orders](#orders)). Secondly, the ingredients list is retrieved from Google Sheets ([Ingredient List](#ingredient-list)). There is no filter set, as all ingredients from the list must be considered. As output for the Webhook response, an array is created and converted to JSON. The array contains a list, containing two variables, for each ingredient type. The first variable (_ingredient_) determine the type of ingredient, and the second one (_quantitiy_) specifies the quantity required to fullfill the order. This quantitiy is calculated with the following formula:
+In a first step the quantities of sandwiches, croissants, and pasteries are retrieved from the order database ([Orders](#orders)). Secondly, the ingredients list is retrieved from Google Sheets ([Ingredient List](#ingredient-list)). There is no filter set, as all ingredients from the list must be considered. As output for the Webhook response, an array is created and converted to JSON. The array contains a list, containing two variables, for each ingredient type. The first variable (_ingredient_) determine the type of ingredient, and the second one (_quantitiy_) specifies the quantity required to fulfill the order. This quantitiy is calculated with the following formula:
 
 - quantity per unit * quantity of the order
 
@@ -167,7 +167,7 @@ An example of the Webhook response is demonstrated below using Postman:
 
 ##### Reserve Ingredient Quantities in Stock
 
-Once the required quantities of each ingredient to fullfill the order has been calculated by the Integromat Scenario [Convert Order to Ingredients Quantities](#convert-order-to-ingredient-quantities), the next step is to reserve these quantities from the stock to avoid conflicts. This is done by using the scenario depicted below:
+Once the required quantities of each ingredient to fulfill the order has been calculated by the Integromat Scenario [Convert Order to Ingredients Quantities](#convert-order-to-ingredient-quantities), the next step is to reserve these quantities from the stock to avoid conflicts. This is done by using the scenario depicted below:
 
 ![Reserve Ingredient Quantities from Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-ReserveIngredients.PNG "Reserve Ingredient Quantities - Integromat Scenario")
 
