@@ -19,10 +19,10 @@
      - [Update issue list](#update-issue-list)
      - [Get Order Valid State](#get-order-valid-state)
      - [Add Order to Database](#add-order-to-database)
-     - [Convert Order to Ingredients Quantities](#convert-order-to-ingredient-quantities)
+     - [Convert Order to Ingredient Quantities](#convert-order-to-ingredient-quantities)
      - [Reserve Ingredient Quantities in Stock](#reserve-ingredient-quantities-in-stock)
      - [Get Stock Levels](#get-stock-levels)
-     - [Update Stock levels](#update-stock-levels)
+     - [Replenish Stock](#replenish-stock)
      - [Mark order as complete](#mark-order-as-complete)
    - [Chatbot](#chatbot)
 - [Further Improvement Potentials](#further-improvement-potentials)
@@ -151,7 +151,7 @@ Importantly to mention hereby, is the fact that only five ingredients are manage
 
 ##### Add Order to Database
 
-##### Convert Order to Ingredients Quantities
+##### Convert Order to Ingredient Quantities
 
 ##### Reserve Ingredient Quantities in Stock
 
@@ -181,7 +181,15 @@ The webhook response from the scenario is demonstrated using Postman in the imag
 
 ![Get Stock Levels](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetStockLevels_Response.PNG "Response - Integromat Scenario")
 
-##### Update Stock levels
+##### Replenish Stock
+
+![Replenish Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-ReplenishStock.PNG "Replenish Stock - Integromat Scenario")
+
+![Replenish Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-ReplenishStock_Input.PNG "Input - Integromat Scenario")
+
+![Replenish Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-ReplenishStock_Update.PNG "Data store update - Integromat Scenario")
+
+
 
 ##### Mark order as complete
 
