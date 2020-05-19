@@ -21,7 +21,7 @@
      - [Add Order to Database](#add-order-to-database)
      - [Convert Shopping Basket to Ingredients List](#convert-shopping-basket-to-ingredients-list)
      - [Reserve Ingredients in Stock](#reserve-ingredients-in-stock)
-     - [Get Stock levels](#get-stock-levels)
+     - [Get Stock Levels](#get-stock-levels)
      - [Update Stock levels](#update-stock-levels)
      - [Mark order as complete](#mark-order-as-complete)
    - [Chatbot](#chatbot)
@@ -155,7 +155,15 @@ Importantly to mention hereby, is the fact that only five ingredients are manage
 
 ##### Reserve Ingredients in Stock
 
-##### Get Stock levels
+##### Get Stock Levels
+
+In order to retrieve the current stock levels of the stock data store, the following scenario was created:
+
+![Get Stock Levels](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetStockLevels.PNG "Get Stock Levels - Integromat Scenario")
+
+No input is required when calling the webhook. The data store tool simply retrieves all entries from the stock data store. To provide these in a usable format in the response, all entries are aggregated into an array, converted to JSON and sent back as webhook response. The array, called _stockLevels_, contains a list of always the ingredient type (_ingredientType_) and the current quantity in the stock (_quantityInStock_).
+
+![Get Stock Levels](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetStockLevels_Array.PNG "Array Aggregator - Integromat Scenario")
 
 
 
