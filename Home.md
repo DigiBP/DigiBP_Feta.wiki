@@ -10,6 +10,10 @@
     - [Reserve Ingredients](#reserve-ingredients)
     - [Reorder Stock](#reorder-stock)
    - [Data Storage](#data-storage)
+     - [Google Sheets](#google-sheets)
+     - [Integromat Data Stores](#integromat-data-stores)
+       - [Orders](#orders)
+       - [Ingredient Stock](#ingredient-stock)
    - [Decision tables](#decision-tables)
      - [Order Validation](#order-validation)
      - [Determine if reorder required](#determine-if-reorder-required)
@@ -113,7 +117,25 @@ A further step towards digitalization would be to completely automate the stock 
 
 ##### Integromat Data stores
 
--brief description of the 2 integromat data stores
+###### Orders
+
+###### Ingredient Stock
+
+The ingredient stock contains the current stock levels of all ingredients. The data store consists of one table with the following structure:
+
+As proof-of-concept only five different ingredient types are used:
+
+- Ham
+- Butter
+- Salt
+- Sugar
+- Flower
+
+The image belows shows how the data store looks like once in operation:
+
+![Ingredient Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-IngredientStock.PNG "Integromat - IngredientStock Data Store")
+
+During the process no new entries are ever created to the data store. Instead the _quantityInStock_ attribute is continuously reduced whenever quantities are removed to fullfill an order, or enlargened whenever the stock is replenished.
 
 #### Decision tables
 
