@@ -6,7 +6,7 @@
 - Use lots of pictures (as our coach said, visualizations are preferred over long text passages). Upload the pictures to src/main/resources/images and check existing chapters to see how to add them to the wiki.
 
 ### Table of Contents
-- [Introduction](1-Introduction/#introduction)
-- [AS-IS Process](2-AS-IS/#as-is-process)
-- [TO-BE Process](3-TO-BE/#to-be-process)
-- [Further Improvement Potentials](4-Further-Improvement-Potentials/#further-improvement-potentials)
+- [Introduction](1-Introduction)
+- [AS-IS Process](2-AS-IS)
+- [TO-BE Process](3-TO-BE)
+- [Further Improvement Potentials](4-Further-Improvement-Potentials)
