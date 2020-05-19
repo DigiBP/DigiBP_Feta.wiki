@@ -135,7 +135,7 @@ The image belows shows how the data store looks like once in operation:
 
 ![Ingredient Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-IngredientStock.PNG "Integromat - IngredientStock Data Store")
 
-During the process no new entries are ever created to the data store. Instead the _quantityInStock_ attribute is continuously reduced whenever quantities are removed to fullfill an order, or enlargened whenever the stock is replenished.
+During the process no new entries are ever created to the data store. Instead the _quantityInStock_ attribute is continuously reduced whenever quantities are removed to fullfill an order ([Reserve Ingredients](#reserve-ingredients)), or enlargened whenever the stock is replenished ([Reorder Stock](#reorder-stock)).
 
 #### Decision tables
 
