@@ -3,6 +3,7 @@
 ### TYPOGRAPHIC CONVENTIONS (TO-BE REMOVED ONCE THE WIKI IS COMPLETE)
 - database/google sheet attributes, process task name, variables, etc. = ITALIC (add a underscore before/after the word)
 - Use links to reference to other chapters (check the subprocess chapters to see how its done)
+- Use lots of pictures (as our coach said, visualizations are preferred over long text passages). Upload the pictures to the src/main/resources/images and check existing chapters to see how to add them to the wiki.
 
 ### Table of Contents
 - [Introduction](#introduction)
