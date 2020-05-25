@@ -1,9 +1,9 @@
 ### Table of Contents
-- [TO-BE Process](#to-be-process)
+- [TO-BE Processes](#to-be-process)
   - [Main Process](#main-process)
-  - [Sub Processes](#sub-processes)
-    - [Reserve Ingredients](#reserve-ingredients)
-    - [Reorder Stock](#reorder-stock)
+    - [Sub Process](#sub-processes)
+      - [Reserve Ingredients](#reserve-ingredients)
+  - [Reorder Stock](#reorder-stock)
    - [Data Storage](#data-storage)
      - [Google Sheets](#google-sheets)
        - [Incoming Orders](#incoming-orders)
