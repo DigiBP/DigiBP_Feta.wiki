@@ -64,13 +64,9 @@ Once the orders are baked, the process will proceed to the checking step. This i
 
 description of the main process step by step with input/throughput/output.
 
-##### Order Validation
+##### Sub Processes
 
-show the DMN table here
-
-#### Sub Processes
-
-##### Reserve Ingredients
+###### Reserve Ingredients
 
 The subprocess to reserve the required ingredients to fulfill the order is displayed in the Figure below:
 
@@ -78,7 +74,7 @@ The subprocess to reserve the required ingredients to fulfill the order is displ
 
 As input to the subprocess the order ID of the current order. The first task, _Convert Shopping Basket to Ingredients List_, uses this ID to retrieve the required quantities of sandwiches, croissants, and pastries from the Integromat data store. This is done with the Integromat Webhook call shown in [Convert Order to Ingredient Quantities](#convert-order-to-ingredient-quantities). The outputs, meaning the required quantities of the five ingredients, are used as input for the second task, _Reserve Ingredients in Stock_. This task again triggers an Integromat Webhook call [Reserve Ingredient Quantities in Stock](#reserve-ingredient-quantities-in-stock), reducing the quantities in the Stock database ([Ingredient Stock](#ingredient-stock)). Once completed, the required ingredients have been removed from the stock and are reserved to fulfill the order, and the subprocess ends.
 
-##### Reorder Stock
+#### Reorder Stock
 
 To prevent the stock from running low, every Thursday night a further subprocess is run, comparing the current stock levels with defined thresholds. If the levels of certain ingredients fall beneath the thresholds, a user task is triggered to reorder these. Once the stocks have been received, a webhook call updates the stock levels in the database and the subprocess ends. The process is visualized in the figure below: 
 
