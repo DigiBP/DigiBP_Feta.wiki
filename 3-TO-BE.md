@@ -63,6 +63,9 @@ Once the orders are baked, the process will proceed to the checking step. This i
 #### Main Process
 
 description of the main process step by step with input/throughput/output.
+Maybe structure in two parts:
+- Order processing (with chatbot) -> until order has been added to our database
+- Order fulfillment
 
 ##### Sub Processes
 
