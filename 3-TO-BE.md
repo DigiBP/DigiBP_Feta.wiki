@@ -111,6 +111,7 @@ If the order is valid, no additional tasks occur, and the process goes straight 
 
 ##### Managing invalid orders
 
+- maybe you can use the image, might be nice to get an overview (your decision of course ;) )
 ![Managing invalid orders](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/TO-BE_invalidOrder.PNG "Managing invalid orders")
 
 ###### task1
