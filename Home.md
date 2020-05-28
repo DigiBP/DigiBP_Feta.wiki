@@ -9,4 +9,4 @@
 - [Introduction](1-Introduction)
 - [AS-IS Process](2-AS-IS)
 - [TO-BE Process](3-TO-BE)
-- [Further Improvement Potentials](4-Further-Improvement-Potentials)
+- [Continual Improvement Potentials](4-Continual-Improvement-Potentials)
