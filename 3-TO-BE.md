@@ -52,10 +52,61 @@ Every week, a subprocess runs automatically, determining whether stock quantitie
 
 #### Main Process
 
-description of the main process step by step with input/throughput/output.
-Maybe structure in two parts:
-- Order processing (with chatbot) -> until order has been added to our database
-- Order fulfillment
+In the model below the new TO-BE process is depicted.
+
+<image of to-be model>
+
+##### Starting the process
+
+The process is started as soon as a new order is submitted through the web shop. As latter was not developed during this project, a Google Form was created to simulate the incoming orders from the customers. The inputs from the user are the following:
+
+- Name (text)
+- Email (text, must include an @)
+- Fulfillment date (date)
+- Sandwich Quantity (number)
+- Croissant Quantity (number)
+- Pastry Quantity (number)
+- Delivery Required (Yes/No)
+- If delivery required: Delivery address (text)
+
+The form requires the user to enter an input for every field except for the delivery address. We assume that in a real web shop many more checks would apply, for example not being able to select a date from the past. However, for the simulation purpose of this project these are not implemented in the Google Form.
+
+The Integromat Webhook (link to webhook) watches the Google Form and sends a HTTP message in order to start the process. Therefore, start event of the process is a message event listening for messages with the name _m_newOrder_.
+
+![Starting the process](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/se_newOrder.PNG "Starting the process")
+
+##### Getting the order details and sending confirmation
+
+Following the start event, the first task within the process _Get Order Details and send confirmation_ is a service task calling an Integromat Webhook (link to webhook). As input payload, the order ID which was received through the message in the start event is parsed. The received outputs from the Integromat Webhook are all orders details, which are extracted from the JSON response and stored in variables in the process.
+
+![Getting the order details and sending confirmation](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_getOrderDetailsSendConfirmation.PNG "Getting the order details and sending confirmation")
+
+##### Validating the order
+
+Once all order details have been stored in variables within the process, the next step is to determine whether the customers desired order is valid or not. For this, the task _Validate Order_ calls the decision table (link to decision table). As input to the task are the quantities of the three products specified by the customer, which are converted to numbers to avoid variable type conflicts. 
+
+![Validating the order](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_orderValidation_1.PNG "Validating the order")
+
+The two outputs of the decision are stored in variables to be further used within the process.
+
+![Validating the order](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_orderValidation_2.PNG "Validating the order")
+
+##### Flow depending on validity of the order
+
+Depending whether the order has been determined as valid or invalid, different paths are followed within the process. This determination is done within the flow by checking the output variable _valid_ from the decision table. 
+
+![Flow depending on validity of the order](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/f_validOrder.PNG "Flow depending on validity of the order")
+
+If the order is valid, no additional tasks occur, and the process goes straight to the next task [Adding the order to the database](#adding-the-order-to-the-database). For invalid orders the tasks explained in [Managing invalid order](#managing-invalid-orders) are initiated. 
+
+##### Managing invalid orders
+
+###### task1
+
+###### task2 (etc)
+
+##### Adding the order to the database
+
 
 ##### Sub Processes
 
