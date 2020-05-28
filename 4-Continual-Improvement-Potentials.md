@@ -9,7 +9,7 @@ Continual Improvement measures will be put in place to ensure that there is an o
 
 A robust KPI-based reporting function in the WfMS will provide a visualization of the performance of the system and analyze where the bottlenecks are and where to focus the attention for improvements. For example, in the stock management process, it is best practice to measure the number of "Stock out" cases. Stockout means a situation when an item is out of stock. The stock could be traced to the timing of running the Reorder point once a week. If this contributes to a stock-out situation of some baking ingredients, then, perhaps the timing frequency should be changed.
 
-     **Service Level Agreement (SLA) status indicators**.
+#### Service Level Agreement (SLA) status indicators
 SLA indicators provide information on which of the workflows that are running simultaneously need immediate attention, and which ones can wait while other tasks are being handled. Providing alert mechanisms by using color-codes in the dashboard or a similar tool will help draw attention to the most pressing workflows. In the order management process, the order is validated to check if an order needs to be remediated through the Chatbot or not. If the validation process causes a bottleneck in the entire Order management process, an alert will be displayed on the dashboard. 
 
      Process mining 
