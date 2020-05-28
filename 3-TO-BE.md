@@ -79,19 +79,19 @@ The process is started as soon as a new order is submitted through the web shop.
 
 The form requires the user to enter an input for every field except for the delivery address. We assume that in a real web shop many more checks would apply, for example not being able to select a date from the past. However, for the simulation purpose of this project these are not implemented in the Google Form.
 
-The Integromat Webhook (link to webhook) watches the Google Form and sends a HTTP message in order to start the process. Therefore, start event of the process is a message event listening for messages with the name _m_newOrder_.
+The Integromat Webhook [Listening for new orders](#listening-for-new-orders) watches the Google Form and sends a HTTP message in order to start the process. Therefore, start event of the process is a message event listening for messages with the name _m_newOrder_.
 
 ![Starting the process](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/se_newOrder.PNG "Starting the process")
 
 ##### Getting the order details and sending confirmation
 
-Following the start event, the first task within the process _Get Order Details and send confirmation_ is a service task calling an Integromat Webhook (link to webhook). As input payload, the order ID which was received through the message in the start event is parsed. The received outputs from the Integromat Webhook are all orders details, which are extracted from the JSON response and stored in variables in the process.
+Following the start event, the first task within the process _Get Order Details and send confirmation_ is a service task calling an Integromat Webhook ([Get order details and send confirmation](#get-order-details-and-send-confirmation)). As input payload, the order ID which was received through the message in the start event is parsed. The received outputs from the Integromat Webhook are all orders details, which are extracted from the JSON response and stored in variables in the process.
 
 ![Getting the order details and sending confirmation](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_getOrderDetailsSendConfirmation.PNG "Getting the order details and sending confirmation")
 
 ##### Validating the order
 
-Once all order details have been stored in variables within the process, the next step is to determine whether the customers desired order is valid or not. For this, the task _Validate Order_ calls the decision table (link to decision table). As input to the task are the quantities of the three products specified by the customer, which are converted to numbers to avoid variable type conflicts. 
+Once all order details have been stored in variables within the process, the next step is to determine whether the customers desired order is valid or not. For this, the task _Validate Order_ calls the decision table [Order Validation](#order-validation). As input to the task are the quantities of the three products specified by the customer, which are converted to numbers to avoid variable type conflicts. 
 
 ![Validating the order](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_orderValidation_1.PNG "Validating the order")
 
