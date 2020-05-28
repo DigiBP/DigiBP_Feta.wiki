@@ -7,7 +7,7 @@
     - [Flow depending on validity of the order](#flow-depending-on-validity-of-the-order)
     - [Managing invalid orders](#managing-invalid-orders)
       - [task1](#task1)
-      - [task2](#task2)
+      - [task2 etc](#task2-etc)
     - [Adding the order to the database](#adding-the-order-to-the-database)
     - [Sub Process](#sub-processes)
       - [Reserve Ingredients](#reserve-ingredients)
