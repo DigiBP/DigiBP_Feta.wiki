@@ -9,8 +9,7 @@
       - [task1](#task1)
       - [task2 etc](#task2-etc)
     - [Adding the order to the database](#adding-the-order-to-the-database)
-    - [Sub Process](#sub-processes)
-      - [Reserve Ingredients](#reserve-ingredients)
+    - [Reserving the needed stock](#reserving-the-needed-stock)
   - [Reorder Stock](#reorder-stock)
    - [Data Storage](#data-storage)
      - [Google Sheets](#google-sheets)
@@ -115,16 +114,13 @@ If the order is valid, no additional tasks occur, and the process goes straight 
 
 ##### Adding the order to the database
 
+##### Reserving the needed stock
 
-##### Sub Processes
-
-###### Reserve Ingredients
-
-The subprocess to reserve the required ingredients to fulfill the order is displayed in the Figure below:
+When the order has successfully been added the Integromat Datastore (link to datastore), the next task _Reserve needed Stocks_, removes the required stock quantities from the stock database (link to datastore), to fulfill the order. To simplify the main process, the decision was made to create a subprocess containing all steps: 
 
 ![Reserve Ingredients](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-ReserveStock.png "Reserve Ingredients")
 
-As input to the subprocess the order ID of the current order. The first task, _Convert Shopping Basket to Ingredients List_, uses this ID to retrieve the required quantities of sandwiches, croissants, and pastries from the Integromat data store. This is done with the Integromat Webhook call shown in [Convert Order to Ingredient Quantities](#convert-order-to-ingredient-quantities). The outputs, meaning the required quantities of the five ingredients, are used as input for the second task, _Reserve Ingredients in Stock_. This task again triggers an Integromat Webhook call [Reserve Ingredient Quantities in Stock](#reserve-ingredient-quantities-in-stock), reducing the quantities in the Stock database ([Ingredient Stock](#ingredient-stock)). Once completed, the required ingredients have been removed from the stock and are reserved to fulfill the order, and the subprocess ends.
+As input to the subprocess is the order ID of the current order. The first task, _Convert Shopping Basket to Ingredients List_, uses this ID to retrieve the required quantities of sandwiches, croissants, and pastries from the Integromat data store. This is done with the Integromat Webhook call shown in [Convert Order to Ingredient Quantities](#convert-order-to-ingredient-quantities). The outputs, meaning the required quantities of the five ingredients, are used as input for the second task, _Reserve Ingredients in Stock_. This task again triggers an Integromat Webhook call [Reserve Ingredient Quantities in Stock](#reserve-ingredient-quantities-in-stock), reducing the quantities in the Stock database ([Ingredient Stock](#ingredient-stock)). Once completed, the required ingredients have been removed from the stock and are reserved to fulfill the order, and the subprocess ends.
 
 #### Reorder Stock
 
