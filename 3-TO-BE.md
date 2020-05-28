@@ -105,7 +105,7 @@ Depending whether the order has been determined as valid or invalid, different p
 
 ![Flow depending on validity of the order](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/f_validOrder.PNG "Flow depending on validity of the order")
 
-If the order is valid, no additional tasks occur, and the process goes straight to the next task [Adding the order to the database](#adding-the-order-to-the-database). For invalid orders (_valid == FALSE_) the tasks explained in [Managing invalid order](#managing-invalid-orders) are initiated. 
+If the order is valid, no additional tasks occur, and the process goes straight to the next task [Adding the order to the database](#adding-the-order-to-the-database). For invalid orders (_valid == "FALSE"_) the tasks explained in [Managing invalid order](#managing-invalid-orders) are initiated. 
 
 ##### Managing invalid orders
 
