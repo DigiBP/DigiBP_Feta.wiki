@@ -50,16 +50,6 @@ Once these stocks have been reserved and removed from the stock database, the ba
 
 Every week, a subprocess runs automatically, determining whether stock quantities of the ingredients need to be reordered. If this is the case, a manual task is created for the shop assistant to order new ingredients. When the goods have been received, a task updates the stock levels automatically.
 
-*OLD*
-
-In the "To-be" process, the manual process for receiving the order will be replaced by an eShop, where the client can place their order by filling in a web form with the customer information such as name, address, contact number, as well as the order details: type of pastry and quantity of order. When the order is submitted, the workflow engine receives the order which then registers the Order. The registration of the order triggers an order confirmation that will be sent to the client.  The order will go through a validation process where a decision rule will apply as to the minimum order quantity (MOQ) that will define the applicable lead time as per order quantity. If the order does not meet the MOQ,  communication will be sent to the client.  If the quantity is not adjusted, the order will be considered as void, thus, it will be deleted. Once the order is adjusted by the client to meet the MOQ, the order will proceed for preparation. 
-
-In the order fulfillment process, the workflow engine will also determine whether the required ingredients are available to meet the desired order quantity. If the ingredients are not available, the system will trigger a Purchase order to be sent to the nominated supplier for the missing ingredient. If all ingredients are, however, available the process continues to Baking.
-
-A raw material inventory check runs parallel to the task of validating the ingredients to determine the level of available raw material in stock. The consumption of the raw materials will be calculated in order to determine the reorder point for the raw materials. Once the inventory level of a raw material reaches the reorder point, a purchase order will be triggered to raise an order with the nominated supplier. In this way, the company is able to maintain an inventory stock level that will continue to support production.
-
-Once the orders are baked, the process will proceed to the checking step. This is a manual task that will be performed by the Logistics Manager as he will reconcile the items baked with the items ordered. If there is a discrepancy, the Logistics Manager will alert the Baker. If there's no discrepancy, the Logistics Manager will proceed to pack the order for delivery.  As stated in the "As-is" process, there are two delivery options: pick-up at the store or delivery to the customer's site. If the option is to deliver to the customer's site, the Logistics Manager will bring the order to the customer and process the payment on site. The payment option available is COD or Cash on delivery. But for an in-store pick-up option, the payment options available are Cash or by credit card. An official receipt will be issued at both delivery options to signify that the order is fulfilled and paid.
-
 #### Main Process
 
 description of the main process step by step with input/throughput/output.
