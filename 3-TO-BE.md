@@ -265,6 +265,22 @@ Importantly to mention hereby, is the fact that only five ingredients are manage
 
 ##### Listening for new orders
 
+This Integromat Scenario is used as starting point to trigger the main process. The scenario is started whenever a new entry has been made in the Google Form.
+
+![Listening for new orders](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-StartProcess.PNG "Listening for new orders")
+
+In a first step, the Tools module is used to generate a order ID. This is done by using the _Row Order_ attribute, multiplying it by a 1000 and rounding it to avoid decimals. Logically, in a real world situation this would not be feasible, as the possibility that duplicate IDs are generated exists. However, for the situation of this project it was determined as sufficient.
+
+![Listening for new orders](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-StartProcess_Tools.PNG "Listening for new orders")
+
+In the next step, the entries and the generated order ID are transferred to the Google Sheet [Incoming Orders](#incoming-orders).
+
+![Listening for new orders](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-StartProcess_GoogleSheets.PNG "Listening for new orders")
+
+Finally, a HTTP request is sent to the process. The message name is matched with the one specified in [Starting the process](#starting-the-process), and the order ID is set as business key. The reason for setting a business key is for chatbot when multiple orders are managed simultaneously. The order ID is also parsed as process variables to be used within the process.
+
+![Listening for new orders](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-StartProcess_HTTP.PNG "Listening for new orders")
+
 ##### Get order details and send confirmation
 
 ##### Update issue list
