@@ -132,26 +132,22 @@ The output variable is the order ID of the order stored in the Integromat Data s
 When the order has successfully been added the Integromat Datastore (link to datastore), the next task _Reserve needed Stocks_, removes the required stock quantities from the stock database ([Ingredient Stock](#ingredient-stock)), to fulfill the order. To simplify the main process, the decision was made to create a subprocess containing all steps: 
 
 (replace with t_reserveNeededStocks)
-![Reserve Ingredients](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-ReserveStock.png "Reserve Ingredients")
+![Reserve Ingredients](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_reserveNeededStocks.png "Reserve Ingredients")
 
 In the first task, _Get Needed Ingredient Quantities_, derives the stock ingredient quantities required to fulfill the order. This is done by calling an Integromat Webhook [Convert Order to Ingredient Quantities](#convert-order-to-ingredient-quantities), with the order ID from the Integromat Data store as payload input. As output, the required quantities of all 5 ingredient types are derived. 
 
 The Webhook response is formatted as an array with the sublists, therefore a JavaScript loop is required to capture the quantities and store them in the corresponding process variables. An example is shown for the required ham quantity in the Figure below. The JavaScript script loops through the list, checking for where the ingredient type is set to _"ham"_. Once found, the corresponding quantity attribute is stored in the process variable _hamQuantity_.
 
-(image t_getNeededIngredientQuantities)
-
 ![Reserving the needed stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_getNeededIngredientQuantities.PNG "Reserving the needed stock")
 
 In the second task, _Reserve Ingredients in Stock_, the required quantities received in the first task, are used as input to reduce the stock levels within the Stock database (link to integromat store). Once again, an Integromat Webhook call is made ([Reserve Ingredient Quantities in Stock](#reserve-ingredient-quantities-in-stock)) with the five ingredient quantities as input.
 
-(image t_reserveIngredients)
 ![Reserving the needed stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_reserveIngredients.PNG "Reserving the needed stock")
 
 ##### Baking / Creating the products
 
 Now that the required stock has been removed from the stock database, the next step for the baker to bake / create the products from the order. For this, the user task _Bake/Prepare Order_ is assigned to the baker. To provide the baker with an overview of the order, the three different product quantities are displayed including the fulfillment date. With this, the baker is able to organize him- or herself in regards of fulfillment dates.
 
-(image t_bakePrepareOrder)
 ![Baking / Creating the products](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_bakePrepareOrder.PNG "Baking / Creating the products")
 
 Using Camunda and logging in with baker user account, the following Figure shows an example of the task visible to the baker:
@@ -162,7 +158,6 @@ Using Camunda and logging in with baker user account, the following Figure shows
 
 Upon completion of preparing the order by the baker, the next user, the shop assistant is involved. All steps are shown in the Figure below, representing a part of the overall process:
 
-(image p_transferringGoods)
 ![Transferring the goods to the customer](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/p_transferringGoods.PNG "Transferring the goods to the customer")
 
 There exist a number of manual process which are shortly described below:
@@ -174,14 +169,12 @@ There exist a number of manual process which are shortly described below:
 
 The process determining whether the shop assistant needs to travel to a specified address, or wait for the customer to arrive at the shop is done by checking the process variable _deliveryRequired_ is checked. If _"Yes"_ the delivery is necessary, if _"No"_ the shop asssistant can remain at the bakery and wait for the customer to arrive.
 
-(image f_deliveryRequired)
 ![Transferring the goods to the customer](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/f_deliveryRequired.PNG "Transferring the goods to the customer")
 
 The final task for the shop assistant is once all the manual tasks have run, the payment has been handled and the goods handed over to the customer. _Confirm that order is fulfilled_ is user task that requires the shop assistant to confirm that everything has run. The decision to include this step was made especially in regards to the payment, as currently it is simply a manual task and not further digitalized.
 
 A form is displayed to the shop assistant, containing order information such as the order ID, name of the customer, and the ordered products. Additionally, another form field was created, just as additional confirmation for the customer that the order has been completed and is shown below:
 
-(image t_confirmOrderFulfilled)
 ![Transferring the goods to the customer](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_confirmOrderFulfilled.PNG "Transferring the goods to the customer")
 
 The task is displayed in the Camunda task list as the following:
