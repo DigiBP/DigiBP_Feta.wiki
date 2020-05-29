@@ -131,8 +131,7 @@ The output variable is the order ID of the order stored in the Integromat Data s
 
 When the order has successfully been added the Integromat Datastore (link to datastore), the next task _Reserve needed Stocks_, removes the required stock quantities from the stock database ([Ingredient Stock](#ingredient-stock)), to fulfill the order. To simplify the main process, the decision was made to create a subprocess containing all steps: 
 
-(replace with t_reserveNeededStocks)
-![Reserve Ingredients](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_reserveNeededStocks.png "Reserve Ingredients")
+![Reserving the needed stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_reserveNeededStocks.PNG "Reserving the needed stock")
 
 In the first task, _Get Needed Ingredient Quantities_, derives the stock ingredient quantities required to fulfill the order. This is done by calling an Integromat Webhook [Convert Order to Ingredient Quantities](#convert-order-to-ingredient-quantities), with the order ID from the Integromat Data store as payload input. As output, the required quantities of all 5 ingredient types are derived. 
 
