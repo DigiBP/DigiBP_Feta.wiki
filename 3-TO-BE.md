@@ -241,6 +241,8 @@ During the process no new entries are ever created to the data store. Instead th
 
 ##### Order Validation
 
+-Lukas
+
 ##### Determine if reorder required
 
 In order to determine whether a reorder is necessary a decision table was created. For each of the five ingredients (ham, butter, salt, sugar, flour) a threshold level was defined:
