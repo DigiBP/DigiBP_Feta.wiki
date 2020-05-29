@@ -233,6 +233,8 @@ Each row represents an order as shown in the example using test data:
 
 ![Ingredient Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-orderRecords.PNG "Integromat - orderRecords Data Store")
 
+New order are added to the data store with the Webhook [Add Order to Database](#add-order-to-database). Once the order has been fulfilled, the order is marked as completed by the Webhook [Mark order as complete](#mark-order-as-complete).
+
 ###### Ingredient Stock
 
 The ingredient stock contains the current stock levels of all ingredients. The data store consists of one table with the following structure:
