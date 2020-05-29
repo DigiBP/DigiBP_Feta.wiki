@@ -339,7 +339,7 @@ Depending on whether the quantity had to be reordered, the data store tool of In
 
 When the order been fulfilled, the last step in the process is to mark the order as complete. By using the following Integromat scenario with the order ID as input (identical as shown in LINK):
 
-![Mark order as complete](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-MarkOrderComplete.PNG "Mark order as complete - Integromat Scenario)
+![Mark order as complete](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-MarkOrderComplete.PNG "Mark order as complete - Integromat Scenario")
 
 The scenario retrieves the data record from LINK, based on the provided order ID. The data record is modified by setting the completed attribute to _Yes_. There is no specific output response generated, as the overall process will come to end after this Webhook.
 
