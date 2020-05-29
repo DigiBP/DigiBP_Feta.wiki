@@ -199,11 +199,15 @@ A further step towards digitalization would be to completely automate the stock 
 
 #### Data storage
 
--brief description of the google sheet and the Integromat data stores
+Two different types of data storage are used within this project: Google Sheets and Integromat Data stores.
 
 ##### Google Sheets
 
--brief description of the google sheet
+One Google Sheets file with 4 different sheets is used to capture the following data:
+- All incoming orders
+- Invalid order reasoning
+- Chatbot resolution recommendations (Lukas is this true?)
+- Ingredients list for the three products
 
 ###### Incoming Orders
 
@@ -214,6 +218,10 @@ A further step towards digitalization would be to completely automate the stock 
 ###### Ingredient List
 
 ##### Integromat Data stores
+
+Two different Integromat Data stores were created for the following data:
+- All valid orders to be fulfilled
+- Stock database
 
 ###### Orders
 
