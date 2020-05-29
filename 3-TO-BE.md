@@ -30,7 +30,6 @@
      - [Listening for new orders](#listening-for-new-orders)
      - [Get order details and send confirmation](#get-order-details-and-send-confirmation)
      - [Update issue list](#update-issue-list)
-     - [Get Order Valid State](#get-order-valid-state)
      - [Add Order to Database](#add-order-to-database)
      - [Convert Order to Ingredient Quantities](#convert-order-to-ingredient-quantities)
      - [Reserve Ingredient Quantities in Stock](#reserve-ingredient-quantities-in-stock)
@@ -269,8 +268,6 @@ Importantly to mention hereby, is the fact that only five ingredients are manage
 ##### Get order details and send confirmation
 
 ##### Update issue list
-
-##### Get Order Valid state
 
 ##### Add Order to Database
 
