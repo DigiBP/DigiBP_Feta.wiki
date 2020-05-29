@@ -63,7 +63,7 @@ Every week, a subprocess runs automatically, determining whether stock quantitie
 
 In the model below the new TO-BE process is depicted.
 
-<image of to-be model>
+- image of to-be model (will add this later)
 
 ##### Starting the process
 
