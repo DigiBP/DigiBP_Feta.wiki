@@ -301,7 +301,7 @@ In a first step, the Tools module is used to generate a order ID. This is done b
 
 ![Listening for new orders](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-StartProcess_Tools.PNG "Listening for new orders")
 
-In the next step, the entries and the generated order ID are transferred to the Google Sheet [Incoming Orders](#incoming-orders).
+In the next step, the entries and the generated order ID are transferred to the Google Sheet [Incoming Orders](#incoming-orders). For the field _OrderStatus_ the value _Processing_ is set, which is modified in the case that the chatbot needs to modify the order.
 
 ![Listening for new orders](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-StartProcess_GoogleSheets.PNG "Listening for new orders")
 
