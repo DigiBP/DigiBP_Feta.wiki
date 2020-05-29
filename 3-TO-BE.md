@@ -225,6 +225,14 @@ Two different Integromat Data stores were created for the following data:
 
 ###### Orders
 
+The order data store contains all records, which have been validated, either just by the [Order Validation](#order-validation), or addtionally with the help of the chatbot.
+
+![Ingredient Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-orderRecords_ERD.PNG "Integromat - orderRecords Data Store ERD")
+
+Each row represents an order as shown in the example using test data:
+
+![Ingredient Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-orderRecords.PNG "Integromat - orderRecords Data Store")
+
 ###### Ingredient Stock
 
 The ingredient stock contains the current stock levels of all ingredients. The data store consists of one table with the following structure:
