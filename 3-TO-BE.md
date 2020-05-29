@@ -211,11 +211,19 @@ One Google Sheets file with 4 different sheets is used to capture the following 
 
 ###### Incoming Orders
 
+The sheet _Incoming Order_ contains all orders that were submitted via the Google Form.
+
+![Incoming Orders](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/GoogleSheets-IncomingOrder.PNG "Google Sheets - Incoming Order")
+
 ###### Lukas 1(chatbot)
 
 ###### Lukas 2(chatbot)
 
 ###### Ingredient List
+
+The sheet _Ingredient List_ represents the ingredients and its quantity required to produce one unit of a product. Ingredients which have the value _All_ for the attribute _Product_ are required for all of the three different products.
+
+![Ingredient List](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/GoogleSheets-IngredientList.PNG "Google Sheets - Ingredient List")
 
 ##### Integromat Data stores
 
