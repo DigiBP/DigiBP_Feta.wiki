@@ -120,8 +120,8 @@ If the order is valid, no additional tasks occur, and the process goes straight 
 
 ##### Adding the order to the database
 
-When the process reaches the task _Add Order to Database_, either after refining it via the chatbot or if it was valid to begin with, the next step is to add it to the Integromat Data store (link to datastore). The idea behind using Google Sheets to capture incoming orders in a first step, and then to only add them to the Integromat Data store has the following reason: The Google Sheets should contain all order that were ever received. In the Integromat Data store however, only the clean, valid orders that actually need fulfillment should be stored.
-To add the valid order to the data store, an Integromat Webhook call is made (link to integromat) with the order ID used in the Google Sheet as payload.
+When the process reaches the task _Add Order to Database_, either after refining it via the chatbot or if it was valid to begin with, the next step is to add it to the Integromat Data store [Orders](#orders). The idea behind using Google Sheets to capture incoming orders in a first step, and then to only add them to the Integromat Data store has the following reason: The Google Sheets should contain all order that were ever received. In the Integromat Data store however, only the clean, valid orders that actually need fulfillment should be stored.
+To add the valid order to the data store, an Integromat Webhook call is made ([Add Order to Database](#add-order-to-database)) with the order ID used in the Google Sheet as payload.
 
 ![Adding the order to the database](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_addOrderToDB.PNG "Adding the order to the database")
 
@@ -129,7 +129,7 @@ The output variable is the order ID of the order stored in the Integromat Data s
 
 ##### Reserving the needed stock
 
-When the order has successfully been added the Integromat Datastore (link to datastore), the next task _Reserve needed Stocks_, removes the required stock quantities from the stock database ([Ingredient Stock](#ingredient-stock)), to fulfill the order. To simplify the main process, the decision was made to create a subprocess containing all steps: 
+When the order has successfully been added to the Integromat Datastore [Orders](#orders), the next task _Reserve needed Stocks_, removes the required stock quantities from the stock database ([Ingredient Stock](#ingredient-stock)), to fulfill the order. To simplify the main process, the decision was made to create a subprocess containing all steps: 
 
 ![Reserving the needed stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_reserveNeededStocks.PNG "Reserving the needed stock")
 
@@ -139,7 +139,7 @@ The Webhook response is formatted as an array with the sublists, therefore a Jav
 
 ![Reserving the needed stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_getNeededIngredientQuantities.PNG "Reserving the needed stock")
 
-In the second task, _Reserve Ingredients in Stock_, the required quantities received in the first task, are used as input to reduce the stock levels within the Stock database (link to integromat store). Once again, an Integromat Webhook call is made ([Reserve Ingredient Quantities in Stock](#reserve-ingredient-quantities-in-stock)) with the five ingredient quantities as input.
+In the second task, _Reserve Ingredients in Stock_, the required quantities received in the first task, are used as input to reduce the stock levels within the Stock database [Ingredient Stock](#ingredient-stock). Once again, an Integromat Webhook call is made ([Reserve Ingredient Quantities in Stock](#reserve-ingredient-quantities-in-stock)) with the five ingredient quantities as input.
 
 ![Reserving the needed stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_reserveIngredients.PNG "Reserving the needed stock")
 
@@ -182,9 +182,8 @@ The task is displayed in the Camunda task list as the following:
 
 ##### Marking the order as completed
 
-Upon confirmation by the shop assistant that the order has been fulfilled, the last task within the process, _Mark Order as complete_, is executed. The purpose hereby is to mark the order as completed within the Integromat Data store (LINK order db). By using the Integromat Webhook call LINK and using the order ID from Integromat as payload, the order is marked as completed and the whole process comes to an end.
+Upon confirmation by the shop assistant that the order has been fulfilled, the last task within the process, _Mark Order as complete_, is executed. The purpose hereby is to mark the order as completed within the Integromat Data store [Orders](#orders). By using the Integromat Webhook call [Mark order as complete](#mark-order-as-complete) and using the order ID from Integromat as payload, the order is marked as completed and the whole process comes to an end.
 
-(image t_markOrderCompleted)
 ![Marking the order as completed](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_markOrderCompleted.PNG "Marking the order as completed")
 
 #### Reorder Stock
