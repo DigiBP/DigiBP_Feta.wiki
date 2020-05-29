@@ -81,7 +81,7 @@ The process is started as soon as a new order is submitted through the web shop.
 
 The form requires the user to enter an input for every field except for the delivery address. We assume that in a real web shop many more checks would apply, for example not being able to select a date from the past. However, for the simulation purpose of this project these are not implemented in the Google Form.
 
-The Integromat Webhook [Listening for new orders](#listening-for-new-orders) watches the Google Form and sends a HTTP message in order to start the process. Therefore, start event of the process is a message event listening for messages with the name _m_newOrder_.
+The Integromat Webhook [Listening for new orders](#listening-for-new-orders) watches the Google Form, adds the order details with a generated order ID to the INCOMING ORDER SHEET Google Sheet. Finally, a HTTP message is sent in order to start the process. Therefore, start event of the process is a message event listening for messages with the name _m_newOrder_.
 
 ![Starting the process](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/se_newOrder.PNG "Starting the process")
 
@@ -120,13 +120,29 @@ If the order is valid, no additional tasks occur, and the process goes straight 
 
 ##### Adding the order to the database
 
+When the process reaches the task _Add Order to Database_, either after refining it via the chatbot or if it was valid to begin with, the next step is to add it to the Integromat Data store (link to datastore). The idea behind using Google Sheets to capture incoming orders in a first step, and then to only add them to the Integromat Data store has the following reason: The Google Sheets should contain all order that were ever received. In the Integromat Data store however, only the clean, valid orders that actually need fulfillment should be stored.
+To add the valid order to the data store, an Integromat Webhook call is made (link to integromat) with the order ID used in the Google Sheet as payload.
+
+(image t_addOrderToDatabase)
+
+The output variable is the order ID of the order stored in the Integromat Data store, which is extracted from the JSON response of the Webhook.
+
 ##### Reserving the needed stock
 
-When the order has successfully been added the Integromat Datastore (link to datastore), the next task _Reserve needed Stocks_, removes the required stock quantities from the stock database (link to datastore), to fulfill the order. To simplify the main process, the decision was made to create a subprocess containing all steps: 
+When the order has successfully been added the Integromat Datastore (link to datastore), the next task _Reserve needed Stocks_, removes the required stock quantities from the stock database ([Ingredient Stock](#ingredient-stock)), to fulfill the order. To simplify the main process, the decision was made to create a subprocess containing all steps: 
 
+(replace with t_reserveNeededStocks)
 ![Reserve Ingredients](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-ReserveStock.png "Reserve Ingredients")
 
-As input to the subprocess is the order ID of the current order. The first task, _Convert Shopping Basket to Ingredients List_, uses this ID to retrieve the required quantities of sandwiches, croissants, and pastries from the Integromat data store. This is done with the Integromat Webhook call shown in [Convert Order to Ingredient Quantities](#convert-order-to-ingredient-quantities). The outputs, meaning the required quantities of the five ingredients, are used as input for the second task, _Reserve Ingredients in Stock_. This task again triggers an Integromat Webhook call [Reserve Ingredient Quantities in Stock](#reserve-ingredient-quantities-in-stock), reducing the quantities in the Stock database ([Ingredient Stock](#ingredient-stock)). Once completed, the required ingredients have been removed from the stock and are reserved to fulfill the order, and the subprocess ends.
+In the first task, _Get Needed Ingredient Quantities_, derives the stock ingredient quantities required to fulfill the order. This is done by calling an Integromat Webhook [Convert Order to Ingredient Quantities](#convert-order-to-ingredient-quantities), with the order ID from the Integromat Data store as payload input. As output, the required quantities of all 5 ingredient types are derived. 
+
+The Webhook response is formatted as an array with the sublists, therefore a JavaScript loop is required to capture the quantities and store them in the corresponding process variables. An example is shown for the required ham quantity in the Figure below. The JavaScript script loops through the list, checking for where the ingredient type is set to _"ham"_. Once found, the corresponding quantity attribute is stored in the process variable _hamQuantity_.
+
+(image t_getNeededIngredientQuantities)
+
+In the second task, _Reserve Ingredients in Stock_, the required quantities received in the first task, are used as input to reduce the stock levels within the Stock database (link to integromat store). Once again, an Integromat Webhook call is made ([Reserve Ingredient Quantities in Stock](#reserve-ingredient-quantities-in-stock)) with the five ingredient quantities as input.
+
+(image t_reserveIngredients)
 
 ##### Baking / Creating the products
 
