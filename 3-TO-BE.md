@@ -283,9 +283,47 @@ Finally, a HTTP request is sent to the process. The message name is matched with
 
 ##### Get order details and send confirmation
 
+The first step in processing the order is to return all order details to the process and send the customer a confirmation:
+
+![Get order details and send confirmation](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetDetailsSendConfirmation.PNG "Get order details and send confirmation - Integromat Scenario")
+
+As input to the Webhook, coming from the process is the order ID which was generated and parsed by the first Webhook [Listening for new orders](#listening-for-new-orders). An example is shown using Postman:
+
+![Get order details and send confirmation](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetDetailsSendConfirmation_Input.PNG "Get order details and send confirmation - Input")
+
+The order ID is used to retrieve the corresponding order in Google Sheets ([Incoming Orders](#incoming-orders)).
+
+![Get order details and send confirmation](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetDetailsSendConfirmation_GoogleSheets.PNG "Get order details and send confirmation - Google Sheets")
+
+In a next step, an email is sent to the customer confirming that the order has been received and is now being processed. Importantly hereby is that the order ID is included in the mail. Reason for this is because the customer will need it in case of an interaction with the chatbot is required. As sender email, bakery.digibp@gmail.com is used. 
+
+![Get order details and send confirmation](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetDetailsSendConfirmation_Gmail.PNG "Get order details and send confirmation - Gmail")
+
+A sample of the received Email is shown below:
+
+![Get order details and send confirmation](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetDetailsSendConfirmation_ReceivedMail.PNG "Get order details and send confirmation - Received Mail")
+
+The Webhook Response contains all order details in a JSON response. Even though not all of the variables are used within the process, the decision was made to include them in case the process is further developed in the future.
+
+![Get order details and send confirmation](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetDetailsSendConfirmation_Response.PNG "Get order details and send confirmation - Response")
+
 ##### Update issue list
 
 ##### Add Order to Database
+
+When the order has been determined valid, the next step is to transfer the order from the Google Sheet in the Integromat Data store ([Orders](#orders)). This is done by the following Integromat Scenario:
+
+![Add Order to Database](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-AddOrderToDB.PNG "Add Order to Database")
+
+Identical to [Get order details and send confirmation](#get-order-details-and-send-confirmation), the order ID is received as input and the corresponding order row in the Google Sheet ([Incoming Orders](#incoming-orders)) retrieved.
+
+![Add Order to Database](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-AddOrderToDB_DataStore.PNG "Add Order to Database")
+
+The retrieved cells are used as inputs to create a new entry to the data store. Logically, the attribute _completed_ is set to no by default.
+
+![Add Order to Database](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-AddOrderToDB_Response.PNG "Add Order to Database")
+
+As response, the ID of the order in the Data store is returned.
 
 ##### Convert Order to Ingredient Quantities
 
