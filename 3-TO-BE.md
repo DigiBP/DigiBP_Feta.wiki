@@ -123,7 +123,7 @@ If the order is valid, no additional tasks occur, and the process goes straight 
 When the process reaches the task _Add Order to Database_, either after refining it via the chatbot or if it was valid to begin with, the next step is to add it to the Integromat Data store (link to datastore). The idea behind using Google Sheets to capture incoming orders in a first step, and then to only add them to the Integromat Data store has the following reason: The Google Sheets should contain all order that were ever received. In the Integromat Data store however, only the clean, valid orders that actually need fulfillment should be stored.
 To add the valid order to the data store, an Integromat Webhook call is made (link to integromat) with the order ID used in the Google Sheet as payload.
 
-![Adding the order to the database](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_addOrderToDatabase.PNG "Adding the order to the database")
+![Adding the order to the database](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_addOrderToDB.PNG "Adding the order to the database")
 
 The output variable is the order ID of the order stored in the Integromat Data store, which is extracted from the JSON response of the Webhook.
 
