@@ -146,12 +146,46 @@ In the second task, _Reserve Ingredients in Stock_, the required quantities rece
 
 ##### Baking / Creating the products
 
+Now that the required stock has been removed from the stock database, the next step for the baker to bake / create the products from the order. For this, the user task _Bake/Prepare Order_ is assigned to the baker. To provide the baker with an overview of the order, the three different product quantities are displayed including the fulfillment date. With this, the baker is able to organize him- or herself in regards of fulfillment dates.
+
+(image t_bakePrepareOrder)
+
+Using Camunda and logging in with baker user account, the following Figure shows an example of the task visible to the baker:
+
+(image camunda task)
+
 ##### Transferring the goods to the customer
 
-- contains all manual tasks that do not really do anything
-- confirmation user task
+Upon completion of preparing the order by the baker, the next user, the shop assistant is involved. All steps are shown in the Figure below, representing a part of the overall process:
+
+(image of process)
+
+There exist a number of manual process which are shortly described below:
+
+- _Prepare for Delivery / Pick-up_: The order is collected from the baker and prepared for the user
+- _Drive to location_: Depending on whether the delivery option was selected, the shop assistant will drive to the specified address
+- _Payment process_: The shopassistant handles the payment, either at store if the customer picks up the goods, or upon arriving at the specified delivery location.
+- _Hand out goods_: Goods are handed over to the customer
+
+The process determining whether the shop assistant needs to travel to a specified address, or wait for the customer to arrive at the shop is done by checking the process variable _deliveryRequired_ is checked. If _"Yes"_ the delivery is necessary, if _"No"_ the shop asssistant can remain at the bakery and wait for the customer to arrive.
+
+(image f_deliveryRequired)
+
+The final task for the shop assistant is once all the manual tasks have run, the payment has been handled and the goods handed over to the customer. _Confirm that order is fulfilled_ is user task that requires the shop assistant to confirm that everything has run. The decision to include this step was made especially in regards to the payment, as currently it is simply a manual task and not further digitalized.
+
+A form is displayed to the shop assistant, containing order information such as the order ID, name of the customer, and the ordered products. Additionally, another form field was created, just as additional confirmation for the customer that the order has been completed and is shown below:
+
+(image t_confirmOrderFulfilled)
+
+The task is displayed in the Camunda task list as the following:
+
+(image camunda shop assistant)
 
 ##### Marking the order as completed
+
+Upon confirmation by the shop assistant that the order has been fulfilled, the last task within the process, _Mark Order as complete_, is executed. The purpose hereby is to mark the order as completed within the Integromat Data store (LINK order db). By using the Integromat Webhook call LINK and using the order ID from Integromat as payload, the order is marked as completed and the whole process comes to an end.
+
+(image t_markOrderCompleted)
 
 #### Reorder Stock
 
