@@ -6,7 +6,7 @@
 
 *REWORK*
 
-Here we see a picture of the As-is process:
+Here we see an image of the As-is process:
 
 ![AS-IS Process](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/AS-IS.png "AS-IS Process")
 
