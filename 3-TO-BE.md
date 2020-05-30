@@ -6,8 +6,8 @@
     - [Validating the order](#validating-the-order)
     - [Flow depending on validity of the order](#flow-depending-on-validity-of-the-order)
     - [Managing invalid orders](#managing-invalid-orders)
-      - [task1](#task1)
-      - [task2 etc](#task2-etc)
+      - [Add order to issue list and notify custoer](#add-order-to-issue-list-and-notify-customer)
+      - [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message)
     - [Adding the order to the database](#adding-the-order-to-the-database)
     - [Reserving the needed stock](#reserving-the-needed-stock)
     - [Baking / Creating the products](#baking-/-creating-the-products)
@@ -46,7 +46,7 @@ In the “TO-BE” process, many digitalization aspects, as discussed in [AS-IS 
 -	Croissant
 -	Pastry
 
-The customer enters the desired amounts of each product, customer information, preferred fulfillment (pick up or delivery), and fulfillment date. Once the order has been submitted by the customer, the process workflow engine is initiated. The order is first checked for validity and if compliant, added to the order database. If the order is invalid, a chatbot is initiated to assist the user in modifying or canceling the order.
+The customer enters the desired amounts of each product, customer information, preferred fulfillment (pick up or delivery), and fulfillment date. Once the order has been submitted by the customer, the process workflow engine is initiated. The order is first checked for validity and if compliant, added to the order database. If the order is invalid, a [Chatbot](#chatbot) is initiated to assist the user in modifying or canceling the order.
 For all valid orders, the necessary ingredients required are reserved in the stock database. As proof-of-concept only the following five ingredients are used:
 
 -	Ham
@@ -110,12 +110,19 @@ If the order is valid, no additional tasks occur, and the process goes straight 
 
 ##### Managing invalid orders
 
-- maybe you can use the image, might be nice to get an overview (your decision of course ;) )
 ![Managing invalid orders](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/TO-BE_invalidOrder.PNG "Managing invalid orders")
 
-###### task1
+From the perspective of the main process, the branch which manages invalid orders (the part of the process which is framed in the red rectangle in the above image) is quite small as it encompasses to the two tasks "Add order to issue list and notify customer" and "Incident management chatbot". The heavy lifting, or the actual incident management if you like, is done by the [Chatbot](#chatbot), which is essentially a external service that is called. The representation as a human task in the process model shown above is, thus neither strictly neccessary nor 100% correct from a modelling point of view. However, it serves its purpose perfectly fine as it helps people who look at the process model to understand that a chatbot is doing some work before the callback message is initiated which ultimately moves the process forward.
 
-###### task2 (etc)
+The two steps of this branch are explaned in more detail in the two subsequent sections [Add order to issue list and notify customer](#add-order-to-issue-list-and-notify-customer) and [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message).
+
+
+[Managing invalid order](#managing-invalid-orders)
+
+###### Add order to issue list and notify customer
+
+
+###### Incident management chatbot and callback message
 
 ##### Adding the order to the database
 
