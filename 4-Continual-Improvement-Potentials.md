@@ -5,7 +5,7 @@
 
 Continual Improvement measures will be put in place to ensure that there is an ongoing effort to improve products, services, or processes. Business processes are constantly evaluated and improved in the light of their efficiency, effectiveness, and flexibility. Building up tools for evaluating the effectiveness of the Workflow Management System (WfMS) will assist the Company in its efforts for the implementation of continual improvement measures.
 
-#### KPI-based Reports
+#### KPI-based reports
 
 A robust KPI-based reporting function in the WfMS will provide a visualization of the performance of the system and analyze where the bottlenecks are and where to focus the attention for improvements. For example, in the stock management process, it is best practice to measure the number of "Stock out" cases. Stockout means a situation when an item is out of stock. The stock could be traced to the timing of running the Reorder point once a week. If this contributes to a stock-out situation of some baking ingredients, then, perhaps the timing frequency should be changed.
 
