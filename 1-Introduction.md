@@ -3,7 +3,6 @@
 
 ### Introduction
 
-*REWORK*
 
 As we enter the digital era that is now commonly called the "4th Industrial Revolution", we see businesses, from the small to large-scale companies, changing their business processes to adapt. The World Economic Forum recognizes the "4th Industrial Revolution" as "a new era that builds and extends the impact of digitization in new and unanticipated ways." Companies are shifting from the "people-intensive process" that requires a high degree of human interaction and intervention towards a more "Integration-intensive process" where the focus is automating processes that integrate systems and applications. 
 
