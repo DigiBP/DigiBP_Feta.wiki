@@ -19,8 +19,8 @@ Once the goods are baked, the goods are handed over to the logistics manager, wh
 
 In our review of the As-is process of DGP Bakery, we've identified 3 major tasks that could potentially be digitalized to replace the manual performance of these tasks. These are the order-taking process, validation of the order with the customer,  and a sub-process for inventory stock management to ensure that there is enough ingredients stock.
 
-     The website with the order form will replace the manual taking of the Customer's orders.
-     The chatbot will be the "virtual dialogue" between the customer the shop assistant to validate and remediate the discrepancies in the order details.
-     The sub-process of "Reserve needed stock" will perform the inventory check to ensure that there is sufficient inventory stock and process an order once the stock levels have reached the Reorder point.
+##### The website with the order form will replace the manual taking of the Customer's orders.
+##### The chatbot will be the "virtual dialogue" between the customer the shop assistant to validate and remediate the discrepancies in the order details.
+##### The sub-process of "Reserve needed stock" will perform the inventory check to ensure that there is sufficient inventory stock and process an order once the stock levels have reached the Reorder point.
 
 We looked into improving these processes to make them more efficient which could potentially translate to increased productivity for DGP Bakery in order to meet the customer demands and deliver the goods in time. 
