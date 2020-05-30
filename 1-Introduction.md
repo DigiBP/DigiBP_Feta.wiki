@@ -20,5 +20,5 @@ Billy wants a website with an integrated online order form to get the order, ver
 When validating an order,
 Billy wants a Chatbot to communicate with the customer to refine the order details
 
-When replenishing my raw ingredients stock to ensure availability of stock
+When replenishing the raw ingredients stock to ensure availability of stock
 Billy wants an Inventory Management System to calculate the Reorder point for my raw ingredients
