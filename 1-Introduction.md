@@ -21,4 +21,4 @@ When validating an order,
 Billy wants a Chatbot to communicate with the customer to refine the order details
 
 When replenishing the raw ingredients stock to ensure availability of stock
-Billy wants an Inventory Management System to calculate the Reorder point for my raw ingredients
+Billy wants an Inventory Management System to calculate the Reorder point for the raw ingredients.
