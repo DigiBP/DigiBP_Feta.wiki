@@ -16,9 +16,7 @@ In the order management process,
 I want a website with an integrated online order form to get the order, verify and confirm the order details to the customer
 
 When validating an order
-I want a Chatbot to communicate with the customer
-To refine the order details
+I want a Chatbot to communicate with the customer to refine the order details
 
 When replenishing my raw ingredients stock to ensure availability of stock
-I want an Inventory Management System to calculate the Reorder point
-for my raw ingredients
+I want an Inventory Management System to calculate the Reorder point for my raw ingredients
