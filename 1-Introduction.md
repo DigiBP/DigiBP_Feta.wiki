@@ -8,7 +8,7 @@ As we enter the digital era that is now commonly called the "4th Industrial Revo
 
 To a lot of businesses, SMEs, and large enterprises, the digitalization of processes in the workflow system is becoming the path to survival in the fast and ever-changing digital environment. By following this path, companies aim to increase efficiency, speed, and accuracy in the work process. The digitalization of business processes also enables companies to gather data and use these data as leverage for business optimization and, possibly, new business models. 
 
-Such is the case of this group's project on E-Retail for a small local bakery who will venture into the catering business by providing baked goods for special events. In this project, the group aims to show the company's journey to the digitalization of its business process to adapt to the ever-growing demands of the catering business.
+Such is the case of this group's project on E-Retail for a small local bakery who ventured into the catering business by providing baked goods for special events. In this project, the group aims to show the company how the company identified the need for the digitalization of its business process to adapt to the ever-growing demands of the catering business.
 
 User Story
 
