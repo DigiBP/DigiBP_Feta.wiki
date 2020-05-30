@@ -4,7 +4,6 @@
 
 ### AS-IS Process
 
-*REWORK*
 
 Here we see an image of the As-is process:
 
