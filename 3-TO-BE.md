@@ -112,12 +112,9 @@ If the order is valid, no additional tasks occur, and the process goes straight 
 
 ![Managing invalid orders](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/TO-BE_invalidOrder.PNG "Managing invalid orders")
 
-From the perspective of the main process, the branch which manages invalid orders (the part of the process which is framed in the red rectangle in the above image) is quite small as it encompasses to the two tasks "Add order to issue list and notify customer" and "Incident management chatbot". The heavy lifting, or the actual incident management if you like, is done by the [Chatbot](#chatbot), which is essentially a external service that is called. The representation as a human task in the process model shown above is, thus neither strictly neccessary nor 100% correct from a modelling point of view. However, it serves its purpose perfectly fine as it helps people who look at the process model to understand that a chatbot is doing some work before the callback message is initiated which ultimately moves the process forward.
+From the perspective of the main process, the branch which manages invalid orders (the part of the process which is framed in the red rectangle in the above image) is quite small as it encompasses to the two tasks _Add order to issue list and notify customer_ and _Incident management chatbot_. They are documented in more detail in the two subsequent sections [Add order to issue list and notify customer](#add-order-to-issue-list-and-notify-customer) and [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message).
 
-The two steps of this branch are explaned in more detail in the two subsequent sections [Add order to issue list and notify customer](#add-order-to-issue-list-and-notify-customer) and [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message).
-
-
-[Managing invalid order](#managing-invalid-orders)
+The heavy lifting, or the actual incident management if you like, is done by the chatbot, which is essentially a external service that is called. The representation as a human task in the process model shown above is, thus neither strictly neccessary nor 100% correct from a modelling point of view. However, it serves its purpose perfectly fine as it helps people who look at the process model to understand that a chatbot is doing some work before the callback message is initiated which ultimately moves the process forward. More information about the chatbot can be found in the dedicated section [Chatbot](#chatbot)
 
 ###### Add order to issue list and notify customer
 
