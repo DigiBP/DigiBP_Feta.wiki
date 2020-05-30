@@ -8,15 +8,17 @@ As we enter the digital era that is now commonly called the "4th Industrial Revo
 
 To a lot of businesses, SMEs, and large enterprises, the digitalization of processes in the workflow system is becoming the path to survival in the fast and ever-changing digital environment. By following this path, companies aim to increase efficiency, speed, and accuracy in the work process. The digitalization of business processes also enables companies to gather data and use these data as leverage for business optimization and, possibly, new business models. 
 
-Such is the case of this group's project on E-Retail for a small local bakery, which has recognized the potential for growth when it expanded its operations from selling baked goods from the store to catering private and corporate events. In this project, the group aims to show the company's journey to the digitalization of its business process to adapt to the ever-growing demands of the catering business.
+Such is the case of this group's project on E-Retail for a small local bakery who will venture into the catering business by providing baked goods for special events. In this project, the group aims to show the company's journey to the digitalization of its business process to adapt to the ever-growing demands of the catering business.
 
 User Story
 
-In the order management process,
-I want a website with an integrated online order form to get the order, verify and confirm the order details to the customer
+Our baker is called Billy. He owns the DBP Bakery. He recognized the potential for growth when it expanded its operations from selling baked goods from the store to catering private and corporate events. He employs a shop assistant, a baker, and a logistics manager. Billy would like to improve the operations of his bakery so that he could venture into the catering business and at the same time continue to cater to the walk-in customers. He is looking for an efficient method to handle customer orders for catering, communicate with the customers to refine the order details, and a system to manage his raw materials inventory stock level. 
 
-When validating an order
-I want a Chatbot to communicate with the customer to refine the order details
+In the order management process,
+Billy wants a website with an integrated online order form to get the order, verify and confirm the order details to the customer
+
+When validating an order,
+Billy wants a Chatbot to communicate with the customer to refine the order details
 
 When replenishing my raw ingredients stock to ensure availability of stock
-I want an Inventory Management System to calculate the Reorder point for my raw ingredients
+Billy wants an Inventory Management System to calculate the Reorder point for my raw ingredients
