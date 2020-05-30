@@ -12,7 +12,7 @@ Such is the case of this group's project on E-Retail for a small local bakery wh
 
 User Story
 
-Our baker is called Billy. He owns the DBP Bakery. He recognized the potential for growth when it expanded its operations from selling baked goods from the store to catering private and corporate events. He employs a shop assistant, a baker, and a logistics manager. Billy would like to improve the operations of his bakery so that he could venture into the catering business and at the same time continue to cater to the walk-in customers. He is looking for an efficient method to handle customer orders for catering, communicate with the customers to refine the order details, and a system to manage his raw materials inventory stock level. 
+Our baker is called Billy. He owns the DBP Bakery. He recognized the potential for growth when the bakery expanded its operations from selling baked goods from the store to catering private and corporate events. He employs a shop assistant, a baker, and a logistics manager. Billy would like to improve the operations of his bakery so that his bakery could serve the catering business customer segment and at the same time continue to cater to the walk-in customers. He is looking for an efficient method to handle customer orders for catering, communicate with the customers to refine their order details, and have a system to manage his raw materials inventory stock level. 
 
 In the order management process,
 Billy wants a website with an integrated online order form to get the order, verify and confirm the order details to the customer
