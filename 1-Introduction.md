@@ -14,7 +14,7 @@ Such is the case of this group's project on E-Retail for a small local bakery, w
 User Story
 
 In the order management process,
-I want a Workflow Management Engine to get the order, verify and confirm the order details to the customer
+I want a website with an integrated online order form to get the order, verify and confirm the order details to the customer
 
 When validating an order
 I want a Chatbot to communicate with the customer
