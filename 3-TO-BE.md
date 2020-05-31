@@ -6,7 +6,7 @@
     - [Validating the order](#validating-the-order)
     - [Flow depending on validity of the order](#flow-depending-on-validity-of-the-order)
     - [Managing invalid orders](#managing-invalid-orders)
-      - [Add order to issue list and notify custoer](#add-order-to-issue-list-and-notify-customer)
+      - [Add order to issue list and notify customer](#add-order-to-issue-list-afthend-notify-customer)
       - [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message)
     - [Adding the order to the database](#adding-the-order-to-the-database)
     - [Reserving the needed stock](#reserving-the-needed-stock)
@@ -118,13 +118,16 @@ The heavy lifting, or the actual incident management if you like, is done by the
 
 ###### Add order to issue list and notify customer
 
-If an order is invalid in terms of the ruleset enforced by the decision table [Order Validation](#order-validation), the service task _Add order to issue list and notify customer_ is triggered. it is implemented as a connector which sends an http message to the webhook of the integromat scenario [Update issue list](#update-issue-list). The picture 
+If an order is invalid in terms of the ruleset enforced by the decision table [Order Validation](#order-validation), the service task _Add order to issue list and notify customer_ is triggered. it is implemented as a connector which sends an http message to the webhook of the integromat scenario [Update issue list](#update-issue-list). The following picture shows the content of the message that the service task sends to the webhook.
 
 ![Add order to issue list and notify customer](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Add_Order_Issue_List_Payload.jpg "Payload Add order to Issue List")
 
+The payload simply consists of three variables: _orderId_, _name_ and _explanation_. The first two variables were created by the task [Getting the order details and sending confirmation](#getting-the-order-details-and-sending-confirmation) and the third variable is a result of the DMN table [Order Validation](#order-validation).
 
 ###### Incident management chatbot and callback message
 
+
+message name: _m_chatbotCallback_
 
 
 
