@@ -118,8 +118,13 @@ The heavy lifting, or the actual incident management if you like, is done by the
 
 ###### Add order to issue list and notify customer
 
+If an order is invalid in terms of the ruleset enforced by the decision table [Order Validation](#order-validation), the service task _Add order to issue list and notify customer_ is triggered. it is implemented as an http-connector 
+
 
 ###### Incident management chatbot and callback message
+
+
+
 
 ##### Adding the order to the database
 
