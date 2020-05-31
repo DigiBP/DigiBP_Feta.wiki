@@ -118,7 +118,9 @@ The heavy lifting, or the actual incident management if you like, is done by the
 
 ###### Add order to issue list and notify customer
 
-If an order is invalid in terms of the ruleset enforced by the decision table [Order Validation](#order-validation), the service task _Add order to issue list and notify customer_ is triggered. it is implemented as an http-connector 
+If an order is invalid in terms of the ruleset enforced by the decision table [Order Validation](#order-validation), the service task _Add order to issue list and notify customer_ is triggered. it is implemented as a connector which sends an http message to the webhook of the integromat scenario [Update issue list](#update-issue-list). The picture 
+
+![Add order to issue list and notify customer](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Add_Order_Issue_List_Payload.jpg "Payload Add order to Issue List")
 
 
 ###### Incident management chatbot and callback message
