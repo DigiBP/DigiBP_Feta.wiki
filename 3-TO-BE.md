@@ -385,8 +385,7 @@ The Webhook Response contains all order details in a JSON response. Even though 
 
 The integromat scenario _Update issue list_ is called by the service task [Add order to issue list and notify customer](#add-order-to-issue-list-afthend-notify-customer) and is the "actual" implementation of said service task since _Add order to issue list and notify customer_ is only a connector in Camunda. 
 
-![Update issue list](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/
-Integromat_Update_issue_List_and_notify_customer.jpg "Integromat Scenario - Update Issue List")
+![Update issue list](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Update_issue_List_and_notify_customer.jpg "Integromat Scenario - Update Issue List")
 
 The scenario starts with a custom webhook which expects a json file with the three variables _orderId_, _name_ and _explanation_. The communication between Camunda and this webhook is documented under [Add order to issue list and notify customer](#add-order-to-issue-list-afthend-notify-customer).
 
