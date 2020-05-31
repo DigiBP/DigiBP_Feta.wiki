@@ -383,6 +383,25 @@ The Webhook Response contains all order details in a JSON response. Even though 
 
 ##### Update issue list
 
+The integromat scenario _Update issue list_ is called by the service task [Add order to issue list and notify customer](#add-order-to-issue-list-afthend-notify-customer) and is the "actual" implementation of said service task since _Add order to issue list and notify customer_ is only a connector in Camunda. 
+
+![Update issue list](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/
+Integromat_Update_issue_List_and_notify_customer.jpg "Integromat Scenario - Update Issue List")
+
+The scenario starts with a custom webhook which expects a json file with the three variables _orderId_, _name_ and _explanation_. The communication between Camunda and this webhook is documented under [Add order to issue list and notify customer](#add-order-to-issue-list-afthend-notify-customer).
+
+The second module of the scenario adds a new row to the google sheet [Orders with Issues](#orders-with-issues) and fills the three variables _orderId_, _name_ and _explanation_ that the webhook received in the coloumns A, B & C respectively of that newly created row. 
+
+Module three and four of this scenario are needed to automatically generate a an email to the customer in order to inform him or her about the issue that arose with the order the he or she placed. Hence, the thrid module takes the _orderId_ and searches a fitting row in the google sheet [Incoming Orders](#incoming-orders). The fourth module can now use the data from cells in that row as building blocks for the e-mail that is generated and sent to the customer. The following picture shows the parameters that were set for said fourth module.
+
+![Update issue list](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Issue_Email_module.jpg "Integromat Scenario - Update Issue List - Gmail Module")
+
+Perhaps most importantly, the email address of the customer is read from the google sheet [Incoming Orders](#incoming-orders). But also many other fields are used such as the orderID, the customers name and details of the original order. 
+
+Furthermore the link to the [DigiBakery Concierge](https://digibakery-concierge.herokuapp.com/) (the deployed version of the [Chatbot](#chatbot)) is hard coded as must always be included in order to guide the customer to its location and to allow him or her to access it when he or she finds the time to do so.
+
+HTML Tags are used to format the body of the email. Like this the message looks a little nicer for the recipient and the link can be made active.
+
 ##### Add Order to Database
 
 When the order has been determined valid, the next step is to transfer the order from the Google Sheet in the Integromat Data store ([Orders](#orders)). This is done by the following Integromat Scenario:
