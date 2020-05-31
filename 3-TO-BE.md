@@ -36,6 +36,8 @@
      - [Get Stock Levels](#get-stock-levels)
      - [Replenish Stock](#replenish-stock)
      - [Mark order as complete](#mark-order-as-complete)
+     - [Chatbot fulfillment](#chatbot-fulfillment)
+
    - [Chatbot](#chatbot)
 
 ### TO-BE process
@@ -114,11 +116,11 @@ If the order is valid, no additional tasks occur, and the process goes straight 
 
 From the perspective of the main process, the branch which manages invalid orders (the part of the process which is framed in the red rectangle in the above image) is quite small as it encompasses to the two tasks _Add order to issue list and notify customer_ and _Incident management chatbot_. They are documented in more detail in the two subsequent sections [Add order to issue list and notify customer](#add-order-to-issue-list-and-notify-customer) and [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message).
 
-The heavy lifting, or the actual incident management if you like, is done by the chatbot, which is essentially a external service that is called. The representation as a human task in the process model shown above is, thus neither strictly neccessary nor 100% correct from a modelling point of view. However, it serves its purpose perfectly fine as it helps people who look at the process model to understand that a chatbot is doing some work before the callback message is initiated which ultimately moves the process forward. More information about the chatbot can be found in the dedicated section [Chatbot](#chatbot)
+The heavy lifting, or the actual incident management if you like, is done by the chatbot, which is essentially a external service that is called. The representation as a human task in the process model shown above is, thus neither strictly neccessary nor 100% correct from a modelling point of view. However, it serves its purpose perfectly fine as it helps people who look at the process model to understand that a chatbot is doing some work before the callback message is initiated which ultimately moves the process forward. More information about the chatbot can be found in the dedicated section [Chatbot](#chatbot).
 
 ###### Add order to issue list and notify customer
 
-If an order is invalid in terms of the ruleset enforced by the decision table [Order Validation](#order-validation), the service task _Add order to issue list and notify customer_ is triggered. it is implemented as a connector which sends an http message to the webhook of the integromat scenario [Update issue list](#update-issue-list). The following picture shows the content of the message that the service task sends to the webhook.
+If an order is invalid in terms of the ruleset enforced by the decision table [Order Validation](#order-validation), the service task _Add order to issue list and notify customer_ is triggered. it is implemented as a connector which sends an http message to the webhook of the integromat scenario [Update issue list](#update-issue-list). The scenario adds the order to a google sheet were all order were issues were observed are stored and sends an email with a link, which points to the [Chatbot](#chatbot), to the customer. The following picture shows the content of the message that the service task sends to the webhook.
 
 ![Add order to issue list and notify customer](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Add_Order_Issue_List_Payload.jpg "Payload Add order to Issue List")
 
@@ -126,10 +128,23 @@ The payload simply consists of three variables: _orderId_, _name_ and _explanati
 
 ###### Incident management chatbot and callback message
 
+As briefly touched before, the human task _incident management chatbot_ only serves as a representation of the so that everyone who looks at the process model sees that a chatbot is consulted at this point in the process. For the process execution this task is not really relevant since camunda will simply send the token directly through it. 
 
-message name: _m_chatbotCallback_
+To make sure that the process token only process to the gateway AFTER the user has interacted with the chatbot, the intermediate timer event _callback from chatbot_ is used. It listens for any message that is sent to its technical name: _m_chatbotCallback_. 
 
+During the process execution the message event is called by the integromat scenario which is used for [Chatbot fulfillment](#chatbot-fulfillment). If an intent which resolves the issue or cancels the order is triggered by the user during his interaction with the [Chatbot](#chatbot), the corresponding module in the integromat scenario sends a message to _m_chatbotCallback_ which looks like the one depcited in the picture below:
 
+![Incident management chatbot and callback message](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-Callback-to-message-event.jpg "Callback from chatbot via integromat to _m_chatbotCallback_")
+
+Hence, the message event receives a business key and the two process variables _orderId_ and _OrderStatus_. To keep things simple the orderId which is used on multiple occasions throughout the process is also used as business key to identify process instances. This helps camunda to know which process instance should react to a incoming message in case multiple tokens are simulataneously waiting at the _m_chatbotCallback_ event.
+
+The variable _OrderStatus_ is used to select the right pathway at the gateway. Consequently, the two branches after the gateway are each holding a condition which is implemented by an expression. 
+
+![Incident management chatbot and callback message](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Camunda_callback_and_gateway.jpg "Gateway after callback from chatbot")
+
+The branch which is labelled "Cancelled" leads to an endpoint and terminates the process instance. The corresponding expression is: ${OrderStatus == "Cancelled"}
+
+The branch which is labelled "Resolved" leads back to the main path and the task _Add Order to Database_ . The corresponding expression is:${OrderStatus == "Resolved"}. 
 
 ##### Adding the order to the database
 
@@ -438,6 +453,10 @@ When the order been fulfilled, the last step in the process is to mark the order
 ![Mark order as complete](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-MarkOrderComplete.PNG "Mark order as complete - Integromat Scenario")
 
 The scenario retrieves the data record from LINK, based on the provided order ID. The data record is modified by setting the completed attribute to _Yes_. There is no specific output response generated, as the overall process will come to end after this Webhook.
+
+##### Chatbot fulfillment
+
+
 
 #### Chatbot
 
