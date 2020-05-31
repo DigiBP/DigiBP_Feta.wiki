@@ -244,9 +244,19 @@ The sheet _Incoming Order_ contains all orders that were submitted via the Googl
 
 ![Incoming Orders](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/GoogleSheets-IncomingOrder.PNG "Google Sheets - Incoming Order")
 
-###### Lukas 1(chatbot)
+###### Issue-Resolution Mapping
 
-###### Lukas 2(chatbot)
+The sheet _Issue-Resolution Mapping_ maps possible resolutions to each issue _explanation_ that can result from the DMN table [Order Validation](#order-validation). It is structured in a way that enables the integromat scenario which is used for the [Chatbot fulfillment](#chatbot-fulfillment) to generate a dynamic answer to the _Incident Retriever_ intent of the [Chatbot](#chatbot).
+
+![Issue-Resolution Mapping](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/gs_issue_resolution_mapping.jpg "Google Sheets - Issue-Resolution Mapping")
+
+###### Orders with Issues
+
+The sheet _Orders with Issues_ contains the OrderIDs, customer names and issue reason (process variable = _explanation_) of orders where an issue was detected by the DMN Table DMN table [Order Validation](#order-validation). 
+
+![Orders with Issues](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/gs_orders_with_issues.jpg "Google Sheets - Orders with Issues")
+
+Entries are added through the integromat scenario [Update issue list](#update-issue-list) which is initiated by the service task _Add order to issue list and notify customer_ which is described in the section [Add order to issue list and notify customer](#add-order-to-issue-list-afthend-notify-customer).
 
 ###### Ingredient List
 
