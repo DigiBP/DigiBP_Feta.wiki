@@ -296,7 +296,14 @@ During the process no new entries are ever created to the data store. Instead th
 
 ##### Order Validation
 
--Lukas
+It would be easy to assume that all orders that reach the workflow engine are valid since the webshop enforces a multitude of checks and rules to ensure order validity. However, in order to learn as much as possible about potential uses of the tools at hand, we decided to do part of the order validation within camunda.
+
+The decision table _Order Validation_ checks whether DigiBakery is capable of fulfilling the customer's wishes. The initial drafts of this DMN table were considerably more complex and included components which made production capability conditional on the remaining time until the order due date. However, this lead to numerous problems since no ERP component was availble to keep track of the passing of time or more precisely the passing of days, which would have been necessary for certain rules and timer-events. Hence, in the _Order Validation_ was set up as follows:
+
+![Order Validation](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/DMN_Order_Validation.jpg "DMN Table - Order Validation")
+
+In essence, the table checks whether the ordered quantities remain below the maximum quantities for each product. Because the webshop is simulated with a google form and, hence, no restrictions are applied to the user order in the front-end, it is theoretically possible that the quantities of a particular order exceed the maximum quantities for more than one product and thus more than one rule of the DMN table would be "hit". This is why the hit policy "first" was selected as to ensure that exactly one issue explanation is generated and passed along to the further tasks and to the chatbot. With this simplified approach it became viable to operationalise the whole process flow for incident management including the chatbot. So this can be seen as a successful "proof-of-concept" but there surely lies a lot of potential for improvement an expansion in this decision logic.
+
 
 ##### Determine if reorder required
 
