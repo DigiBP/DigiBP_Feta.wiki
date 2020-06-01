@@ -517,13 +517,18 @@ This section focusses on the part of the chatbot fulfillment integromat scenario
 
 After the webhook was called and the router was passed as described in the previous section [Chatbot fulfillment](#chatbot-fulfillment), the continuing branch is selected based on the filters which are placed on each branch. The filters are also described more in depth in the aforementionned section [Chatbot fulfillment](#chatbot-fulfillment). 
 
-The filter on this branch of the scenartio
+The filter on this branch of the scenario checks whether the display name of the intent, which Dialogflow sent to the scenario's webhook, is equalt to _Incident Retriever_. 
 
+If this is the case the first module of this branch is activated. It uses the OrderID which the user gave as input during his conversation with the [Chatbot fulfillment](#chatbot-fulfillment) to select a row from the google sheet [Orders with Issues](#orders-with-issues). 
 
+Then, the next module is activated which again reads from a row in a google sheet. However this time the google sheet [Issue-Resolution Mapping](#issue-resolution-mapping) is consulted. The module uses the issue annotation which was found in the previous module to select a row in the google sheet [Issue-Resolution Mapping](#issue-resolution-mapping).
 
+Finally the third module, generates a webhook response by inserting elements from both previously searched google sheets ([Orders with Issues](#orders-with-issues) & [Issue-Resolution Mapping](#issue-resolution-mapping)) into a response template which is shown in the picture below.
 
+![Fulfillment Incident Retriever Intent](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/
+Integromat_Structure_Chatbot_Fulfillment_Webhook_Response_Incident_Retriever.jpg "Chatbot fulfillment - Incident Retriever Intent - Webhook Response")
 
-
+The response is sent in json format (see parameters in the header fields). Within the body the object _fulfillmentText_ is defined in order to let Dialogflow know, that it should use the webhook response as an answer to the active intent.
 
 ###### Fulfillment Resolution Intents (example)
 
@@ -539,8 +544,7 @@ After the webhook was called and the router was passed as described in the previ
 
 This section focusses on the part of the chatbot fulfillment integromat scenario which enables the fulfillment of the [Chatbot](#chatbot) intent with the display name _Incident Retriever - Cancel_. This part is highlighted in the picture below.
 
-![Fulfillment Cancellation Intent](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/
-Integromat_Structure_Chatbot_Fulfillment_Cancellation_Intent.jpg "Chatbot fulfillment - Cancellation Intent")
+![Fulfillment Cancellation Intent](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Cancellation_Intent.jpg "Chatbot fulfillment - Cancellation Intent")
 
 After the webhook was called and the router was passed as described in the previous section [Chatbot fulfillment](#chatbot-fulfillment), the continuing branch is selected based on the filters which are placed on each branch. The filters are also described more in-depth in the aforementionned section [Chatbot fulfillment](#chatbot-fulfillment). 
 
