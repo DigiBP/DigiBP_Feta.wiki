@@ -37,6 +37,9 @@
      - [Replenish Stock](#replenish-stock)
      - [Mark order as complete](#mark-order-as-complete)
      - [Chatbot fulfillment](#chatbot-fulfillment)
+       - [Fulfillment Incident Retriever Intent](#fulfillment-incident-retriever-intent)
+       - [Fulfillment Resolution Intents (example)](#fulfillment-resolution-intents-(example))
+       - [Fulfillment Cancellation Intent](#fulfillment-cancellation-intent)
 
    - [Chatbot](#chatbot)
 
@@ -491,7 +494,26 @@ The scenario retrieves the data record from LINK, based on the provided order ID
 
 ##### Chatbot fulfillment
 
+The integromat scenario _Chatbot fulfillment_ helps the [Chatbot](#chatbot) to fulfill whishes of the user. The following picture provides an overview of its structure.
 
+![Chatbot fulfillment](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment.jpg "Chatbot fulfillment - Scenario Structure Overview")
+
+A single custom webhook is used as a common entry point for all requests of the [Chatbot](#chatbot). Afterwards a router is employed divide the further steps of the scenario in multiple branches. Filters are used to make sure that only one (and of course the right one) branch of the scenario is executed. For this we make use of the intent name that is detected by dialog flow (as further described in the dedicated [Chatbot](#chatbot) section) and received by the webhook of this scenario. The following picture shows an example of such a filter to select the right branch after the router.
+
+![Chatbot fulfillment](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Chatbot_Fulfilment_Branch_Filter.jpg "Chatbot fulfillment - Filters to select path after Router (example)")
+
+The paths after the router can be organised into three categories:
+* 1 branch which retreives the incident or issue reason to enable a dynamic answer by the chatbot in relation to what was wrong with the customer's order
+* 3 branches which resolve the issue at hand by making changes to the order and continue the process instance by sending a message to the message event _m_chatbotCallback_.
+* 1 branch which cancels the order and continues the process instance by sending a message to the message event _m_chatbotCallback_.
+
+All of these three types are described in more detail in the following three sections.
+
+###### Fulfillment Incident Retriever Intent
+
+###### Fulfillment Resolution Intents (example)
+
+###### Fulfillment Cancellation Intent
 
 #### Chatbot
 
