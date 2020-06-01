@@ -537,6 +537,15 @@ This section focusses on the part of the chatbot fulfillment integromat scenario
 
 After the webhook was called and the router was passed as described in the previous section [Chatbot fulfillment](#chatbot-fulfillment), the continuing branch is selected based on the filters which are placed on each branch. The filters are also described more in-depth in the aforementionned section [Chatbot fulfillment](#chatbot-fulfillment). 
 
+All three branches of this type have the same structure. Firstly, the google sheet [Incoming Orders](#incoming-orders) is opened and the _OrderID_ which the user gave as input during his conversation with the [Chatbot fulfillment](#chatbot-fulfillment) is used to select the right row. 
+
+The next module _update a row_ opens the same google sheet and updates the row which was selected by the previous module by re-using its _Row number_. The picture shows an example of the parameters in such a module.
+
+![Fulfillment Resolution Intents (example)](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Resolution_Intents_Update_Row.jpg "Chatbot fulfillment - Resolution Intents - Module Update a Row")
+
+The only difference between the three branches lies in the values for the fields _Sandwich Quantitiy_, _Croissant Quantity_ & _Pastry Quantity_. Each branch sets a different product to its maximum capacity because these branches resolve a situation where a customer has ordered more of a given product than DigiBakery can produce. 
+
+In all three of these branches the update a row_ module sets the _OrderStatus_ to resolved because the issue is resolved after the execution and the process instance can continue. In order to let Camunda know that the process can continue the third module sends an http-request to the intermediat message-event (catching) with the name update a row_. The content of this module (or the content of the http-request if you like) is described under [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message). 
 
 
 ###### Fulfillment Cancellation Intent
