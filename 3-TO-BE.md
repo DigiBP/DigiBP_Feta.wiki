@@ -525,8 +525,7 @@ Then, the next module is activated which again reads from a row in a google shee
 
 Finally the third module, generates a webhook response by inserting elements from both previously searched google sheets ([Orders with Issues](#orders-with-issues) & [Issue-Resolution Mapping](#issue-resolution-mapping)) into a response template which is shown in the picture below.
 
-![Fulfillment Incident Retriever Intent](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/
-Integromat_Structure_Chatbot_Fulfillment_Webhook_Response_Incident_Retriever.jpg "Chatbot fulfillment - Incident Retriever Intent - Webhook Response")
+![Fulfillment Incident Retriever Intent](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Webhook_Response_Incident_Retriever.jpg "Chatbot fulfillment - Incident Retriever Intent - Webhook Response")
 
 The response is sent in json format (see parameters in the header fields). Within the body the object _fulfillmentText_ is defined in order to let Dialogflow know, that it should use the webhook response as an answer to the active intent.
 
