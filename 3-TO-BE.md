@@ -545,7 +545,7 @@ The next module _update a row_ opens the same google sheet and updates the row w
 
 The only difference between the three branches lies in the values for the fields _Sandwich Quantitiy_, _Croissant Quantity_ & _Pastry Quantity_. Each branch sets a different product to its maximum capacity because these branches resolve a situation where a customer has ordered more of a given product than DigiBakery can produce. 
 
-In all three of these branches the update a row_ module sets the _OrderStatus_ to _Resolved_ because the issue is resolved after the execution and the process instance can continue. In order to let Camunda know that the process can continue the third module sends an http-request to the intermediat message-event (catching) with the name update a row_. The content of this module (or the content of the http-request if you like) is described under [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message). 
+In all three of these branches the update a row_ module sets the _OrderStatus_ to _Resolved_ because the issue is resolved after the execution and the process instance can continue. In order to let Camunda know that the process can continue the third module sends an http-request to the intermediat message-event (catching) with the name _m_chatbotCallback_. The content of this module (or the content of the http-request if you like) is described under [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message). 
 
 Finally the last module sends a response back to Dialogflow which contains a _fulfillmentText_ object that Dialogflow can use as a response to the user's intent. 
 
@@ -565,9 +565,37 @@ The second module also works nearly exactly like in the [Fulfillment Resolution 
 
 ![Fulfillment Cancellation Intent](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Cancellation_Intent_Update_Row.jpg "Chatbot fulfillment - Cancellation Intent - Module Update a Row")
 
+The third module sends a message to the intermediate message event _m_chatbotCallback_ which looks like the one depcited in the picture below:
 
+![Fulfillment Cancellation Intent](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Cancellation_Intent_HTTP_Callback.jpg "Chatbot fulfillment - Cancellation Intent - Callback to Camunda")
+
+More details about the callback interaction between the integromat scenario and Camunda can be found under [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message). 
+
+Finally the last module sends a response back to Dialogflow which contains a _fulfillmentText_ object that Dialogflow can use as a response to the user's intent. 
+
+![Fulfillment Cancellation Intent](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Cancellation_Intent_Webhook_Response.jpg "Chatbot fulfillment - Cancellation Intent - Webhook Response")
 
 #### Chatbot
 
-Describe main functionalities of the chatbot
+Basics:
+
+* The chatbot is implemented using Dialogflow. 
+* It is deployed as a heroku app and can be accessed via the web-link [DigiBakery Concierge](https://digibakery-concierge.herokuapp.com/).
+* It is initiated by customers who receive it's link via e-mail after the service task documented under [Add order to issue list and notify customer](#add-order-to-issue-list-afthend-notify-customer) was executed.
+
+The basic structure of intents looks as follows:
+
+![Chatbot](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Dialogflow_Intents.jpg "Chatbot - Structure of Intents")
+
+* The _Default Fallback Intent_ is triggered whenever Dialogflow fails to map the user's input to an intent. It asks the user to rephrase his or her need.
+* The _Default Welcome Intent_ is triggered when the user initiates the conversation with any kind of traditional greeting such as Hi, Hello There, or Hey. It always responds with the same pre-defined text answer.
+* The _Escalation_ intent is activated if the user expresses frustration with sentences like "This is useless" and responds with contact information of real people who can help the user.
+* The _Goodbye_ intent is activated if the user types somekind of farewell to end the conversation. If this happens the chatbot answers with "Bye, have a nice day!" or "May the toast be with you!".
+* The _Incident Retriever_ intent is activated if the user provides a number that can be an _OrderID_. The the number is then saved as a parameter with the name _OrderID_ (see picture below). If the parameter is not detected a prompt is executed to explain the user where he or she can find the OrderID. The response is genereated by the integromat scenario described under [Fulfillment Incident Retriever Intent](#fulfillment-incident-retriever-intent).
+
+![Chatbot](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Dialogflow_Incident_Retriever_Parameters.jpg "Chatbot - Parameters of Incident Retriever Intent")
+
+* The three follow-up intents _Incident Retriever - *reduce to 300 pastries*_, _Incident Retriever - reduce to 450 croissants_ and _Incident Retriever - Reduce-to-150-sandwiches_ are activated if the user follows-up after the _Incident Retriever_ intent with the name of one of these follow-up intents. One of these intent names is suggested to the user in the response to the _Incident Retriever_ intent. Because it we did not succeed making sure that the _OrderID_ is transmitted in the context after the _Incident Retriever_ intent, these three intents each execute a prompt asking the user to provide the OrderID again. The prompts are written in a cuteish funny way to make sure that the user is not annoyed and maybe even entertained by the repeated request. The fulfillment is described under [Fulfillment Resolution Intents (example)](#fulfillment-resolution-intents-(example)). The response is also generated as part of the fulfillment scenario in integromat.
+* The _Incident Retriever - Cancel_ intent is activated if the user follows-up after the _Incident Retriever_ intent with "I want to cancel my order" or something similar. Because it we did not succeed making sure that the _OrderID_ is transmitted in the context after the _Incident Retriever_ intent, this intent executes a prompt asking the user to provide the OrderID again. The prompt is written in a very polite way and has the chatbot tell the user "I want to be sure that I delete the right order. Can you give me your Order-ID again?". The fulfillment is described under [Fulfillment Cancellation Intent](#fulfillment-cancellation-intent). he response is also generated as part of the fulfillment scenario in integromat.
+
 
