@@ -519,7 +519,7 @@ After the webhook was called and the router was passed as described in the previ
 
 The filter on this branch of the scenario checks whether the display name of the intent, which Dialogflow sent to the scenario's webhook, is equalt to _Incident Retriever_. 
 
-If this is the case the first module of this branch is activated. It uses the OrderID which the user gave as input during his conversation with the [Chatbot fulfillment](#chatbot-fulfillment) to select a row from the google sheet [Orders with Issues](#orders-with-issues). 
+If this is the case the first module of this branch is activated. It uses the OrderID which the user gave as input during his conversation with the [Chatbot](#chatbot) to select a row from the google sheet [Orders with Issues](#orders-with-issues). 
 
 Then, the next module is activated which again reads from a row in a google sheet. However this time the google sheet [Issue-Resolution Mapping](#issue-resolution-mapping) is consulted. The module uses the issue annotation which was found in the previous module to select a row in the google sheet [Issue-Resolution Mapping](#issue-resolution-mapping).
 
@@ -537,7 +537,7 @@ This section focusses on the part of the chatbot fulfillment integromat scenario
 
 After the webhook was called and the router was passed as described in the previous section [Chatbot fulfillment](#chatbot-fulfillment), the continuing branch is selected based on the filters which are placed on each branch. The filters are also described more in-depth in the aforementionned section [Chatbot fulfillment](#chatbot-fulfillment). 
 
-All three branches of this type have the same structure. Firstly, the google sheet [Incoming Orders](#incoming-orders) is opened and the _OrderID_ which the user gave as input during his conversation with the [Chatbot fulfillment](#chatbot-fulfillment) is used to select the right row. 
+All three branches of this type have the same structure. Firstly, the google sheet [Incoming Orders](#incoming-orders) is opened and the _OrderID_ which the user gave as input during his conversation with the [Chatbot](#chatbot), is used to select the right row. 
 
 The next module _update a row_ opens the same google sheet and updates the row which was selected by the previous module by re-using its _Row number_. The picture shows an example of the parameters in such a module.
 
@@ -545,8 +545,11 @@ The next module _update a row_ opens the same google sheet and updates the row w
 
 The only difference between the three branches lies in the values for the fields _Sandwich Quantitiy_, _Croissant Quantity_ & _Pastry Quantity_. Each branch sets a different product to its maximum capacity because these branches resolve a situation where a customer has ordered more of a given product than DigiBakery can produce. 
 
-In all three of these branches the update a row_ module sets the _OrderStatus_ to resolved because the issue is resolved after the execution and the process instance can continue. In order to let Camunda know that the process can continue the third module sends an http-request to the intermediat message-event (catching) with the name update a row_. The content of this module (or the content of the http-request if you like) is described under [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message). 
+In all three of these branches the update a row_ module sets the _OrderStatus_ to _Resolved_ because the issue is resolved after the execution and the process instance can continue. In order to let Camunda know that the process can continue the third module sends an http-request to the intermediat message-event (catching) with the name update a row_. The content of this module (or the content of the http-request if you like) is described under [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message). 
 
+Finally the last module sends a response back to Dialogflow which contains a _fulfillmentText_ object that Dialogflow can use as a response to the user's intent. 
+
+![Fulfillment Resolution Intents (example)](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Resolution_Intents_Webhook_Response.jpg "Chatbot fulfillment - Resolution Intents - Webhook Response")
 
 ###### Fulfillment Cancellation Intent
 
@@ -555,6 +558,12 @@ This section focusses on the part of the chatbot fulfillment integromat scenario
 ![Fulfillment Cancellation Intent](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Cancellation_Intent.jpg "Chatbot fulfillment - Cancellation Intent")
 
 After the webhook was called and the router was passed as described in the previous section [Chatbot fulfillment](#chatbot-fulfillment), the continuing branch is selected based on the filters which are placed on each branch. The filters are also described more in-depth in the aforementionned section [Chatbot fulfillment](#chatbot-fulfillment). 
+
+The first module works exactly like the first module in the [Fulfillment Resolution Intents (example)](#fulfillment-resolution-intents-(example)) as it uses the _OrderID_, which the user typed in during the interaction with the chatbot, to select a row from the google sheet [Incoming Orders](#incoming-orders).
+
+The second module also works nearly exactly like in the [Fulfillment Resolution Intents (example)](#fulfillment-resolution-intents-(example)). Again the _Row number_ from the preceding module is used. However, none of the product quantitiy fields is updated and the _OrderStatus_ is not set to _Cancelled_ instead of resolved.
+
+![Fulfillment Cancellation Intent](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Cancellation_Intent_Update_Row.jpg "Chatbot fulfillment - Cancellation Intent - Module Update a Row")
 
 
 
