@@ -511,9 +511,40 @@ All of these three types are described in more detail in the following three sec
 
 ###### Fulfillment Incident Retriever Intent
 
+This section focusses on the part of the chatbot fulfillment integromat scenario which enables the fulfillment of the [Chatbot](#chatbot) intent with the display name _Incident Retriever_. This part is highlighted in the picture below.
+
+![Fulfillment Incident Retriever Intent](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Incident_Retriever.jpg "Chatbot fulfillment - Incident Retriever Intent")
+
+After the webhook was called and the router was passed as described in the previous section [Chatbot fulfillment](#chatbot-fulfillment), the continuing branch is selected based on the filters which are placed on each branch. The filters are also described more in depth in the aforementionned section [Chatbot fulfillment](#chatbot-fulfillment). 
+
+The filter on this branch of the scenartio
+
+
+
+
+
+
+
 ###### Fulfillment Resolution Intents (example)
 
+This section focusses on the part of the chatbot fulfillment integromat scenario which enables the fulfillment of the [Chatbot](#chatbot) intents which resolve the issue for the customer by adjusting the order and sending a message to camunda. Their display names are _Incident Retriever - Reduce-to-150-sandwiches_, _Incident Retriever - reduce to 450 croissants_ and _Incident Retriever - *reduce to 300 pastries*_. This part is highlighted in the picture below.
+
+![Fulfillment Resolution Intents (example)](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Resolution_Intents.jpg "Chatbot fulfillment - Resolution Intents")
+
+After the webhook was called and the router was passed as described in the previous section [Chatbot fulfillment](#chatbot-fulfillment), the continuing branch is selected based on the filters which are placed on each branch. The filters are also described more in-depth in the aforementionned section [Chatbot fulfillment](#chatbot-fulfillment). 
+
+
+
 ###### Fulfillment Cancellation Intent
+
+This section focusses on the part of the chatbot fulfillment integromat scenario which enables the fulfillment of the [Chatbot](#chatbot) intent with the display name _Incident Retriever - Cancel_. This part is highlighted in the picture below.
+
+![Fulfillment Cancellation Intent](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/
+Integromat_Structure_Chatbot_Fulfillment_Cancellation_Intent.jpg "Chatbot fulfillment - Cancellation Intent")
+
+After the webhook was called and the router was passed as described in the previous section [Chatbot fulfillment](#chatbot-fulfillment), the continuing branch is selected based on the filters which are placed on each branch. The filters are also described more in-depth in the aforementionned section [Chatbot fulfillment](#chatbot-fulfillment). 
+
+
 
 #### Chatbot
 
