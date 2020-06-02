@@ -582,7 +582,7 @@ Basics:
 * It is deployed as a heroku app and can be accessed via the web-link [DigiBakery Concierge](https://digibakery-concierge.herokuapp.com/).
 * It is initiated by customers who receive it's link via e-mail after the service task documented under [Add order to issue list and notify customer](#add-order-to-issue-list-afthend-notify-customer) was executed.
 
-The basic structure of intents looks as follows:
+The basic structure of intents is setup as follows:
 
 ![Chatbot](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Dialogflow_Intents.jpg "Chatbot - Structure of Intents")
 
