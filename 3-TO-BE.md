@@ -377,7 +377,7 @@ In a next step, an email is sent to the customer confirming that the order has b
 
 A sample of the received Email is shown below:
 
-![Get order details and send confirmation](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/m_OrderConfirmed.PNG "Get order details and send confirmation - Received Mail")
+<img src="https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/m_OrderConfirmed.png" width=50%>
 
 The Webhook Response contains all order details in a JSON response. Even though not all of the variables are used within the process, the decision was made to include them in case the process is further developed in the future.
 
