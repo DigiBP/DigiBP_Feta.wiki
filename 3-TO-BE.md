@@ -10,7 +10,7 @@
       - [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message)
     - [Adding the order to the database](#adding-the-order-to-the-database)
     - [Reserving the needed stock](#reserving-the-needed-stock)
-    - [Baking / Creating the products](#baking-/-creating-the-products)
+    - [Baking / Creating the products](#baking--creating-the-products)
     - [Transferring the goods to the customer](#transferring-the-goods-to-the-customer)
     - [Marking the order as completed](#marking-the-order-as-completed)
   - [Reorder Stock](#reorder-stock)
@@ -181,7 +181,7 @@ Now that the required stock has been removed from the stock database, the next s
 
 Using Camunda and logging in with baker user account, the following Figure shows an example of the task visible to the baker:
 
-(image camunda task)
+![Baking / Creating the products](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/ut_BakePrepareOrder.PNG "Baking / Creating the products - Baker user task")
 
 ##### Transferring the goods to the customer
 
@@ -208,7 +208,7 @@ A form is displayed to the shop assistant, containing order information such as 
 
 The task is displayed in the Camunda task list as the following:
 
-(image camunda shop assistant)
+![Transferring the goods to the customer](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/ut_Confirm.PNG "Transferring the goods to the customer - Shopassistant user task")
 
 ##### Marking the order as completed
 
@@ -377,7 +377,7 @@ In a next step, an email is sent to the customer confirming that the order has b
 
 A sample of the received Email is shown below:
 
-![Get order details and send confirmation](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-GetDetailsSendConfirmation_ReceivedMail.PNG "Get order details and send confirmation - Received Mail")
+![Get order details and send confirmation](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/m_OrderConfirmed.PNG "Get order details and send confirmation - Received Mail")
 
 The Webhook Response contains all order details in a JSON response. Even though not all of the variables are used within the process, the decision was made to include them in case the process is further developed in the future.
 
