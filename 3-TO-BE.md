@@ -254,11 +254,11 @@ The sheet _Issue-Resolution Mapping_ maps possible resolutions to each issue _ex
 
 ###### Orders with Issues
 
-The sheet _Orders with Issues_ contains the OrderIDs, customer names and issue reason (process variable = _explanation_) of orders where an issue was detected by the DMN Table DMN table [Order Validation](#order-validation). 
+The sheet _Orders with Issues_ contains the Order IDs, customer names and the issue reason (process variable = _explanation_) of orders in which an issue was detected by the DMN Table DMN table [Order Validation](#order-validation). 
 
 ![Orders with Issues](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/gs_orders_with_issues.jpg "Google Sheets - Orders with Issues")
 
-Entries are added through the integromat scenario [Update issue list](#update-issue-list) which is initiated by the service task _Add order to issue list and notify customer_ which is described in the section [Add order to issue list and notify customer](#add-order-to-issue-list-afthend-notify-customer).
+Entries are added through the Integromat Scenario [Update issue list](#update-issue-list) which is initiated by the service task _Add order to issue list and notify customer_ which is described in the section [Add order to issue list and notify customer](#add-order-to-issue-list-afthend-notify-customer).
 
 ###### Ingredient List
 
