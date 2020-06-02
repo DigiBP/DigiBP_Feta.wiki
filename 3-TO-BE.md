@@ -65,7 +65,7 @@ Every week, a subprocess runs automatically, determining whether stock quantitie
 
 #### Main Process
 
-In the model below the new TO-BE model of the main process is depicted (Right-click the image and select "Open image in new tab for more readability, otherwise use [Link to large image](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/TO-BE.png))
+In the model below the new TO-BE model of the main process is depicted (Right-click the image and select "Open image in new tab" for more readability, otherwise use [Link to large image](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/TO-BE.png))
 
 ![Main Process](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/TO-BE.png "Main Process")
 
