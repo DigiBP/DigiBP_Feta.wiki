@@ -114,7 +114,7 @@ If the order is valid, no additional tasks occur, and the process goes straight 
 
 ##### Managing invalid orders
 
-![Managing invalid orders](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/TO-BE_invalidOrder.png "Managing invalid orders")
+![Managing invalid orders](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/TO-BE_invalidOrders.png "Managing invalid orders")
 
 From the perspective of the main process, the branch which manages invalid orders (the part of the process which is framed in the red rectangle in the above image) is quite small as it encompasses to the two tasks _Add order to issue list and notify customer_ and _Incident management chatbot_. They are documented in more detail in the two subsequent sections [Add order to issue list and notify customer](#add-order-to-issue-list-and-notify-customer) and [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message).
 
@@ -187,7 +187,7 @@ Using Camunda and logging in with baker user account, the following Figure shows
 
 Upon completion of preparing the order by the baker, the next user, the shop assistant is involved. All steps are shown in the Figure below, representing a part of the overall process:
 
-![Transferring the goods to the customer](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/p_transferringGoods.png "Transferring the goods to the customer")
+![Transferring the goods to the customer](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/p_transferringGoods.PNG "Transferring the goods to the customer")
 
 There exist a number of manual process which are shortly described below:
 
