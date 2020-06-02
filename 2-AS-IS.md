@@ -4,7 +4,7 @@
 
 ### AS-IS Process
 
-The current AS-IS process model is depicted below (Right-click the image and select "Open image in new tab for more readability, otherwise use [Link to large image](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/AS-IS.png)): 
+The current AS-IS process model is depicted below (Right-click the image and select "Open image in new tab" for more readability, otherwise use [Link to large image](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/AS-IS.png)): 
 
 ![AS-IS Process](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/AS-IS.png "AS-IS Process")
 
