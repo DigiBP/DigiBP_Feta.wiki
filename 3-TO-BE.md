@@ -40,7 +40,6 @@
        - [Fulfillment Incident Retriever Intent](#fulfillment-incident-retriever-intent)
        - [Fulfillment Resolution Intents (example)](#fulfillment-resolution-intents-(example))
        - [Fulfillment Cancellation Intent](#fulfillment-cancellation-intent)
-
    - [Chatbot](#chatbot)
 
 ### TO-BE process
