@@ -84,7 +84,7 @@ The process is started as soon as a new order is submitted through the web shop.
 
 The form requires the user to enter an input for every field except for the delivery address. We assume that in a real web shop many more checks would apply, for example not being able to select a date from the past. However, for the simulation purpose of this project these are not implemented in the Google Form.
 
-The Integromat Webhook [Listening for new orders](#listening-for-new-orders) watches the Google Form, adds the order details with a generated order ID to the INCOMING ORDER SHEET Google Sheet. Finally, a HTTP message is sent in order to start the process. Therefore, start event of the process is a message event listening for messages with the name _m_newOrder_.
+The Integromat Webhook [Listening for new orders](#listening-for-new-orders) watches the Google Form, adds the order details with a generated order ID to the [Incoming Orders](#incoming-orders) Google Sheet. Finally, a HTTP message is sent in order to start the process. Therefore, start event of the process is a message event listening for messages with the name _m_newOrder_.
 
 ![Starting the process](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/se_newOrder.PNG "Starting the process")
 
