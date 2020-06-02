@@ -7,5 +7,5 @@
 - [Continual Improvement Potentials](4-Continual-Improvement-Potentials)
 
 ### Links
-- Process Deployment on Heroku: https://digibp-feta.herokuapp.com/
+- Process Deployment on Heroku:
 - Chatbot Deployment on Heroku: 
