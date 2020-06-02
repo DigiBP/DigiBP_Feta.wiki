@@ -1,7 +1,7 @@
 ### Table of Contents
 - [Continual Improvement Potentials](#continual-improvement-potentials)
   - [KPI-based reports](#kpi-based-reports)
-  - [Service Level Agreement (SLA) status indicators](#service-level-agreement-(sla)-status-indicators)
+  - [Service Level Agreement (SLA) status indicators](#service-level-agreement-sla-status-indicators)
   - [Process mining](#process-mining)
 
 ### Continual Improvement Potentials
