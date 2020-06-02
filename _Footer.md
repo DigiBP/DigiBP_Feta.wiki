@@ -1,3 +1,3 @@
-Team Feta: Timothy Applewhite, Lukas Reimann & Maria Waldmeier
+_Team Feta: Timothy Applewhite, Lukas Reimann & Maria Waldmeier_
 
-Contact : bakery.digibp@gmail.com
+_Contact : bakery.digibp@gmail.com_
