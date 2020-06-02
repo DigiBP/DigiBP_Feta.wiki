@@ -15,11 +15,11 @@ Such is the case of this group's project on E-Retail for a small local bakery wh
 
 Our baker is called Billy. He owns the DBP Bakery. He recognized the potential for growth when the bakery expanded its operations from selling baked goods from the store to catering private and corporate events. Billy's bakery has 3 branches in Olten, Solothurn and Brugg. He has around 50 employees in his workforce. Billy would like to improve the operations of his bakery so that his bakery could serve the catering business customer segment and at the same time continue to cater to the walk-in customers. He is looking for an efficient method to handle customer orders for catering, communicate with the customers to refine their order details, and have a system to manage his raw materials inventory stock level with minimum or even less staff intervention. 
 
-In the order management process,
+- In the order management process,
 Billy wants a website with an integrated online order form to get the orders from the customers.
 
-When validating an order,
+- When validating an order,
 Billy wants a Chatbot to communicate with the customer to verify and refine the order details.
 
-When replenishing the raw ingredients stock to ensure availability of stock
+- When replenishing the raw ingredients stock to ensure availability of stock
 Billy wants an Inventory Management System to calculate the Reorder point for the raw ingredients.
