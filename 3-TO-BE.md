@@ -114,7 +114,7 @@ If the order is valid, no additional tasks occur, and the process goes straight 
 
 ##### Managing invalid orders
 
-![Managing invalid orders](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/TO-BE_invalidOrders.png "Managing invalid orders")
+![Managing invalid orders](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/TO-BE_invalidOrder.PNG "Managing invalid orders")
 
 From the perspective of the main process, the branch which manages invalid orders (the part of the process which is framed in the red rectangle in the above image) is quite small as it encompasses to the two tasks _Add order to issue list and notify customer_ and _Incident management chatbot_. They are documented in more detail in the two subsequent sections [Add order to issue list and notify customer](#add-order-to-issue-list-and-notify-customer) and [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message).
 
