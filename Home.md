@@ -1,12 +1,11 @@
 # Digitalisation of Business Processes - SS20
 
-### TYPOGRAPHIC CONVENTIONS (TO-BE REMOVED ONCE THE WIKI IS COMPLETE)
-- database/google sheet attributes, process task name, variables, etc. = ITALIC (add a underscore before/after the word)
-- Use links to reference to other chapters (check the subprocess chapters to see how its done)
-- Use lots of pictures (as our coach said, visualizations are preferred over long text passages). Upload the pictures to src/main/resources/images and check existing chapters to see how to add them to the wiki.
-
 ### Navigation
 - [Introduction](1-Introduction)
 - [AS-IS Process](2-AS-IS)
 - [TO-BE Process](3-TO-BE)
 - [Continual Improvement Potentials](4-Continual-Improvement-Potentials)
+
+### Links
+- Process Deployment on Heroku: https://digibp-feta.herokuapp.com/
+- Chatbot Deployment on Heroku: 
