@@ -38,7 +38,7 @@
      - [Mark order as complete](#mark-order-as-complete)
      - [Chatbot fulfillment](#chatbot-fulfillment)
        - [Fulfillment Incident Retriever Intent](#fulfillment-incident-retriever-intent)
-       - [Fulfillment Resolution Intents (example)](#fulfillment-resolution-intents-(example))
+       - [Fulfillment Resolution Intents (example)](#fulfillment-resolution-intents-example)
        - [Fulfillment Cancellation Intent](#fulfillment-cancellation-intent)
    - [Chatbot](#chatbot)
 
