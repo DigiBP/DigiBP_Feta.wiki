@@ -44,7 +44,7 @@
 
 ### TO-BE process
 
-In the “TO-BE” process, many digitalization aspects, as discussed in [AS-IS Process](2-AS-IS/#digitalisation-potentials) are introduced. Instead of manually receiving the order from the customer, orders are now placed on a webshop. To keep it simple, the decision was made to offer three different products:
+In the “TO-BE” process, many digitalization aspects, as discussed in [AS-IS Process](2-AS-IS/#digitalisation-potentials) are introduced. Instead of manually receiving the order from the customer, orders are now placed on a web shop. To keep it simple, the decision was made to offer three different products:
 
 -	Sandwich
 -	Croissant
@@ -308,13 +308,13 @@ During the process no new entries are ever created to the data store. Instead th
 
 ##### Order Validation
 
-It would be easy to assume that all orders that reach the workflow engine are valid since the webshop enforces a multitude of checks and rules to ensure order validity. However, in order to learn as much as possible about potential uses of the tools at hand, we decided to do part of the order validation within camunda.
+It would be easy to assume that all orders that reach the workflow engine are valid since the web shop enforces a multitude of checks and rules to ensure order validity. However, in order to learn as much as possible about potential uses of the tools at hand, the decision was made to do part of the order validation within Camunda.
 
 The decision table _Order Validation_ checks whether DigiBakery is capable of fulfilling the customer's wishes. The initial drafts of this DMN table were considerably more complex and included components which made production capability conditional on the remaining time until the order due date. However, this lead to numerous problems since no ERP component was availble to keep track of the passing of time or more precisely the passing of days, which would have been necessary for certain rules and timer-events. Hence, in the _Order Validation_ was set up as follows:
 
 ![Order Validation](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/DMN_Order_Validation_cropped.jpg "DMN Table - Order Validation")
 
-In essence, the table checks whether the ordered quantities remain below the maximum quantities for each product. Because the webshop is simulated with a google form and, hence, no restrictions are applied to the user order in the front-end, it is theoretically possible that the quantities of a particular order exceed the maximum quantities for more than one product and thus more than one rule of the DMN table would be "hit". This is why the hit policy "first" was selected as to ensure that exactly one issue explanation is generated and passed along to the further tasks and to the chatbot. With this simplified approach it became viable to operationalise the whole process flow for incident management including the chatbot. So this can be seen as a successful "proof-of-concept" but there surely lies a lot of potential for improvement an expansion in this decision logic.
+In essence, the table checks whether the ordered quantities remain below the maximum quantities for each product. Because the web shop is simulated with a google form and, hence, no restrictions are applied to the user order in the front-end, it is theoretically possible that the quantities of a particular order exceed the maximum quantities for more than one product and thus more than one rule of the DMN table would be "hit". This is why the hit policy "first" was selected as to ensure that exactly one issue explanation is generated and passed along to the further tasks and to the chatbot. With this simplified approach it became viable to operationalise the whole process flow for incident management including the chatbot. So this can be seen as a successful "proof-of-concept" but there surely lies a lot of potential for improvement an expansion in this decision logic.
 
 
 ##### Determine if reorder required
@@ -393,7 +393,7 @@ The scenario starts with a custom webhook which expects a json file with the thr
 
 The second module of the scenario adds a new row to the google sheet [Orders with Issues](#orders-with-issues) and fills the three variables _orderId_, _name_ and _explanation_ that the webhook received in the coloumns A, B & C respectively of that newly created row. 
 
-Module three and four of this scenario are needed to automatically generate a an email to the customer in order to inform him or her about the issue that arose with the order the he or she placed. Hence, the thrid module takes the _orderId_ and searches a fitting row in the google sheet [Incoming Orders](#incoming-orders). The fourth module can now use the data from cells in that row as building blocks for the e-mail that is generated and sent to the customer. The following picture shows the parameters that were set for said fourth module.
+Module three and four of this scenario are needed to automatically generate a an email to the customer in order to inform him or her about the issue that arose with the order the he or she placed. Hence, the thrid module takes the _orderId_ and searches a fitting row in the google sheet [Incoming Orders](#incoming-orders). The fourth module can now use the data from cells in that row as building blocks for the email that is generated and sent to the customer. The following picture shows the parameters that were set for said fourth module.
 
 ![Update issue list](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Issue_Email_module.jpg "Integromat Scenario - Update Issue List - Gmail Module")
 
