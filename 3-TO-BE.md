@@ -84,7 +84,7 @@ The process is started as soon as a new order is submitted through the web shop.
 
 The form requires the user to enter an input for every field except for the delivery address. We assume that in a real web shop many more checks would apply, for example not being able to select a date from the past. However, for the simulation purpose of this project these are not implemented in the Google Form.
 
-The Integromat Webhook [Listening for new orders](#listening-for-new-orders) watches the Google Form, adds the order details with a generated order ID to the [Incoming Orders](#incoming-orders) Google Sheet. Finally, a HTTP message is sent in order to start the process. Therefore, start event of the process is a message event listening for messages with the name _m_newOrder_.
+The Integromat Webhook [Listening for new orders](#listening-for-new-orders) watches the Google Form, adds the order details with a generated order ID to the [Incoming Orders](#incoming-orders) Google Sheet. Finally, a HTTP message is sent in order to start the process. Therefore, the start event of the process is a message event listening for messages with the name _m_newOrder_.
 
 ![Starting the process](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/se_newOrder.PNG "Starting the process")
 
@@ -100,7 +100,7 @@ Once all order details have been stored in variables within the process, the nex
 
 ![Validating the order](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_orderValidation_1.PNG "Validating the order")
 
-The two outputs of the decision are stored in variables to be further used within the process.
+The two outputs of the decision table are stored in variables to be further used within the process.
 
 ![Validating the order](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_orderValidation_2.PNG "Validating the order")
 
