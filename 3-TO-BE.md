@@ -61,7 +61,7 @@ For all valid orders, the necessary ingredients required are reserved in the sto
 
 Once these stocks have been reserved and removed from the stock database, the baker is notified to prepare the goods. When the goods are prepared, there are two possible ways to proceed. If the customer will pick up the order at the store, the products are kept at the bakery. If they should be delivered to a specified address, the goods will be prepared for the delivery. Once contact with the customer has been established, either at the bakery or upon arrival at the delivery location, the payment is made, and the goods handed over to the customer. Upon completion, an automated task marks the order as completed and the whole process ends.
 
-Every week, a subprocess runs automatically, determining whether stock quantities of the ingredients need to be reordered. If this is the case, a manual task is created for the shop assistant to order new ingredients. When the goods have been received, a task updates the stock levels automatically.
+In addition to the main process, a second process was developed, determining whether stock quantities of the ingredients need to be reordered. If this is the case, a manual task is created for the shop assistant to order new ingredients. When the goods have been received, a task updates the stock levels automatically.
 
 #### Main Process
 
@@ -122,7 +122,7 @@ The heavy lifting, or the actual incident management if you like, is done by the
 
 ###### Add order to issue list and notify customer
 
-If an order is invalid in terms of the ruleset enforced by the decision table [Order Validation](#order-validation), the service task _Add order to issue list and notify customer_ is triggered. it is implemented as a connector which sends an http message to the webhook of the integromat scenario [Update issue list](#update-issue-list). The scenario adds the order to a google sheet were all order were issues were observed are stored and sends an email with a link, which points to the [Chatbot](#chatbot), to the customer. The following picture shows the content of the message that the service task sends to the webhook.
+If an order is invalid in terms of the rule set enforced by the decision table [Order Validation](#order-validation), the service task _Add order to issue list and notify customer_ is triggered. It is implemented as a connector which sends a HTTP message to the webhook of the Integromat Scenario [Update issue list](#update-issue-list). The scenario adds the order to the Google Sheet [Orders with Issues](#orders-with-issues), where all order were issues were observed are stored and sends an email with a link, which points to the [Chatbot](#chatbot), to the customer. The following picture shows the content of the message that the service task sends to the webhook.
 
 ![Add order to issue list and notify customer](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Add_Order_Issue_List_Payload.jpg "Payload Add order to Issue List")
 
@@ -130,15 +130,15 @@ The payload simply consists of three variables: _orderId_, _name_ and _explanati
 
 ###### Incident management chatbot and callback message
 
-As briefly touched before, the human task _incident management chatbot_ only serves as a representation of the so that everyone who looks at the process model sees that a chatbot is consulted at this point in the process. For the process execution this task is not really relevant since camunda will simply send the token directly through it. 
+As briefly touched before, the human task _incident management chatbot_ only serves as a representation so that anyone who looks at the process model recognizes that a chatbot is consulted at this point in the process. For the process execution this task is not really relevant since Camunda will simply send the token directly through it. 
 
-To make sure that the process token only process to the gateway AFTER the user has interacted with the chatbot, the intermediate timer event _callback from chatbot_ is used. It listens for any message that is sent to its technical name: _m_chatbotCallback_. 
+To make sure that the process token is only sent to the gateway after the user has interacted with the chatbot, the intermediate timer event _callback from chatbot_ is used. It listens for any message that is sent to its technical name: _m_chatbotCallback_. 
 
-During the process execution the message event is called by the integromat scenario which is used for [Chatbot fulfillment](#chatbot-fulfillment). If an intent which resolves the issue or cancels the order is triggered by the user during his interaction with the [Chatbot](#chatbot), the corresponding module in the integromat scenario sends a message to _m_chatbotCallback_ which looks like the one depcited in the picture below:
+During the process execution the message event is called by the Integromat Scenario which is used for [Chatbot fulfillment](#chatbot-fulfillment). If an intent which resolves the issue or cancels the order is triggered by the user during his interaction with the [Chatbot](#chatbot), the corresponding module in the Integromat Scenario sends a message to _m_chatbotCallback_ which looks like the one depicted in the picture below:
 
 ![Incident management chatbot and callback message](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-Callback-to-message-event.jpg "Callback from chatbot via integromat to _m_chatbotCallback_")
 
-Hence, the message event receives a business key and the two process variables _orderId_ and _OrderStatus_. To keep things simple the orderId which is used on multiple occasions throughout the process is also used as business key to identify process instances. This helps camunda to know which process instance should react to a incoming message in case multiple tokens are simulataneously waiting at the _m_chatbotCallback_ event.
+Hence, the message event receives a business key and the two process variables _orderId_ and _OrderStatus_. To keep things simple the orderId which is used on multiple occasions throughout the process is also used as business key to identify process instances. This helps Camunda to know which process instance should react to a incoming message in case multiple tokens are simulataneously waiting at the _m_chatbotCallback_ event.
 
 The variable _OrderStatus_ is used to select the right pathway at the gateway. Consequently, the two branches after the gateway are each holding a condition which is implemented by an expression. 
 
@@ -163,9 +163,9 @@ When the order has successfully been added to the Integromat Datastore [Orders](
 
 ![Reserving the needed stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_reserveNeededStocks.PNG "Reserving the needed stock")
 
-In the first task, _Get Needed Ingredient Quantities_, derives the stock ingredient quantities required to fulfill the order. This is done by calling an Integromat Webhook [Convert Order to Ingredient Quantities](#convert-order-to-ingredient-quantities), with the order ID from the Integromat Data store as payload input. As output, the required quantities of all 5 ingredient types are derived. 
+The first task, _Get Needed Ingredient Quantities_, derives the stock ingredient quantities required to fulfill the order. This is done by calling an Integromat Webhook [Convert Order to Ingredient Quantities](#convert-order-to-ingredient-quantities), with the order ID from the Integromat Data store as payload input. As output, the required quantities of all 5 ingredient types are derived.
 
-The Webhook response is formatted as an array with the sublists, therefore a JavaScript loop is required to capture the quantities and store them in the corresponding process variables. An example is shown for the required ham quantity in the Figure below. The JavaScript script loops through the list, checking for where the ingredient type is set to _"ham"_. Once found, the corresponding quantity attribute is stored in the process variable _hamQuantity_.
+The Webhook response is formatted as an array with sublists. therefore a JavaScript loop is required to capture the quantities and store them in the corresponding process variables. An example is shown for the required ham quantity in the Figure below. The JavaScript script loops through the list, checking for where the ingredient type is set to _"ham"_. Once found, the corresponding quantity attribute is stored in the process variable _hamQuantity_.
 
 ![Reserving the needed stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_getNeededIngredientQuantities.PNG "Reserving the needed stock")
 
@@ -175,7 +175,7 @@ In the second task, _Reserve Ingredients in Stock_, the required quantities rece
 
 ##### Baking / Creating the products
 
-Now that the required stock has been removed from the stock database, the next step for the baker to bake / create the products from the order. For this, the user task _Bake/Prepare Order_ is assigned to the baker. To provide the baker with an overview of the order, the three different product quantities are displayed including the fulfillment date. With this, the baker is able to organize him- or herself in regards of fulfillment dates.
+Now that the required stock has been removed from the stock database, the next step for the baker is to bake / create the products from the order. For this, the user task _Bake/Prepare Order_ is assigned to the baker. To provide the baker with an overview of the order, the three different product quantities are displayed including the fulfillment date. With this, the baker is able to organize him- or herself in regards of fulfillment dates.
 
 ![Baking / Creating the products](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/t_bakePrepareOrder.PNG "Baking / Creating the products")
 
@@ -193,14 +193,14 @@ There exist a number of manual process which are shortly described below:
 
 - _Prepare for Delivery / Pick-up_: The order is collected from the baker and prepared for the user
 - _Drive to location_: Depending on whether the delivery option was selected, the shop assistant will drive to the specified address
-- _Payment process_: The shopassistant handles the payment, either at store if the customer picks up the goods, or upon arriving at the specified delivery location.
+- _Payment process_: The shop assistant handles the payment, either at store if the customer picks up the goods, or upon arriving at the specified delivery location.
 - _Hand out goods_: Goods are handed over to the customer
 
-The process determining whether the shop assistant needs to travel to a specified address, or wait for the customer to arrive at the shop is done by checking the process variable _deliveryRequired_ is checked. If _"Yes"_ the delivery is necessary, if _"No"_ the shop asssistant can remain at the bakery and wait for the customer to arrive.
+The process determining whether the shop assistant needs to travel to a specified address, or wait for the customer to arrive at the shop is done by checking the process variable _deliveryRequired_ is checked. If _"Yes"_ the delivery is necessary, if _"No"_ the shop assistant can remain at the bakery and wait for the customer to arrive.
 
 ![Transferring the goods to the customer](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/f_deliveryRequired.PNG "Transferring the goods to the customer")
 
-The final task for the shop assistant is once all the manual tasks have run, the payment has been handled and the goods handed over to the customer. _Confirm that order is fulfilled_ is user task that requires the shop assistant to confirm that everything has run. The decision to include this step was made especially in regards to the payment, as currently it is simply a manual task and not further digitalized.
+The final task for the shop assistant is once all the manual tasks have run, the payment has been handled and the goods handed over to the customer. _Confirm that order is fulfilled_ is a user task that requires the shop assistant to confirm that everything has run. The decision to include this step was made especially in regards to the payment, as currently it is simply a manual task and not further digitalized.
 
 A form is displayed to the shop assistant, containing order information such as the order ID, name of the customer, and the ordered products. Additionally, another form field was created, just as additional confirmation for the customer that the order has been completed and is shown below:
 
@@ -220,11 +220,11 @@ Upon confirmation by the shop assistant that the order has been fulfilled, the l
 
 To prevent stocks levels from running low, a second process was developed to tackle the challenge of stock management. Initially it was planned to create a process that is executed automatically every Thursday evening. However, the implementation did work as expected for simulation purposes. Therefore, the decision was made to set the start event as a normal start event, and let the process be executed manually. This also brings the advantage that when it is recognized that stock levels are running low quickly, the possibility exists to trigger the process manually.
 
-In easy words, the process compares the current stock levels with defined thresholds. If the levels of certain ingredients fall beneath the thresholds, a user task is triggered to reorder these. Once the stocks have been received, an Integromat Webhook call updates the stock levels in the database and the subprocess ends. The process is visualized in the figure below: 
+In easy words, the process compares the current stock levels with defined thresholds. If the levels of certain ingredients fall beneath the thresholds, a user task is triggered to reorder these. Once the stocks have been received, an Integromat Webhook call updates the stock levels in the database and the process ends. The process is visualized in the figure below: 
 
 ![Reorder Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/ReorderStock.png "Reorder Stock")
 
-Once the process is triggered, the first task, _Get Current Stock Levels_, uses an Integromat Webhook call ([Get Stock Levels](#get-stock-levels)) to retrieve all current stock levels of the five ingredients in the stock database. The outputs, meaning the five-ingredient levels, are used as input for the second task, _Determine if reorder necessary_, which contains a decision table ([Determine if reorder required](#determine-if-reorder-required)). The output variable _reorderRequired_ from the decision table specifies the next step within the subprocess. If no reorder is required, the subprocess ends. If a reorder is necessary, a user task is triggered, displaying a form with the ingredients and the required quantities to reorder. Once the user has ordered and received the ingredients, the task is marked as complete. In the last step, the task _Update Stock levels_ updates the stock database ([Ingredient Stock](#ingredient-stock)) by adding the new quantities which were reordered, via an Integromat Webhook ([Replenish Stock](#replenish-stock)). The inputs to this task are again the outputs from the decision table.
+Once the process is triggered, the first task, _Get Current Stock Levels_, uses an Integromat Webhook call ([Get Stock Levels](#get-stock-levels)) to retrieve all current stock levels of the five ingredients in the stock database. The outputs, meaning the five ingredient levels, are used as input for the second task, _Determine if reorder necessary_, which contains a decision table ([Determine if reorder required](#determine-if-reorder-required)). The output variable _reorderRequired_ from the decision table specifies the next step within the process. If no reorder is required, the process ends. If a reorder is necessary, a user task is triggered, displaying a form with the ingredients and the required quantities to reorder. Once the user has ordered and received the ingredients, the task is marked as complete. In the last step, the task _Update Stock levels_ updates the stock database ([Ingredient Stock](#ingredient-stock)) by adding the new quantities which were reordered, via an Integromat Webhook ([Replenish Stock](#replenish-stock)). The inputs to this task are again the outputs from the decision table.
 
 A further step towards digitalization would be to completely automate the stock reordering process. However, as this subprocess operates within a small local bakery, it is expected that ingredients are purchased locally from small companies or farms which are not fully digitalized. Therefore, the decision was made to keep this as a user task.
 
@@ -236,9 +236,9 @@ Two different types of data storage are used within this project: Google Sheets 
 
 One Google Sheets file with 4 different sheets is used to capture the following data:
 - All incoming orders
-- Invalid order reasoning
-- Chatbot resolution recommendations (Lukas is this true?)
-- Ingredients list for the three products
+- Issue Resolution Mapping
+- Orders with issues
+- Ingredients list for the three products (Sandwich, Croissant, Pastry)
 
 ###### Incoming Orders
 
@@ -248,13 +248,13 @@ The sheet _Incoming Order_ contains all orders that were submitted via the Googl
 
 ###### Issue-Resolution Mapping
 
-The sheet _Issue-Resolution Mapping_ maps possible resolutions to each issue _explanation_ that can result from the DMN table [Order Validation](#order-validation). It is structured in a way that enables the integromat scenario which is used for the [Chatbot fulfillment](#chatbot-fulfillment) to generate a dynamic answer to the _Incident Retriever_ intent of the [Chatbot](#chatbot).
+The sheet _Issue-Resolution Mapping_ maps possible resolutions to each issue _explanation_ that can result from the DMN table [Order Validation](#order-validation). It is structured in a way that enables the Integromat Scenario which is used for the [Chatbot fulfillment](#chatbot-fulfillment) to generate a dynamic answer to the _Incident Retriever_ intent of the [Chatbot](#chatbot).
 
 ![Issue-Resolution Mapping](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/gs_issue_resolution_mapping.jpg "Google Sheets - Issue-Resolution Mapping")
 
 ###### Orders with Issues
 
-The sheet _Orders with Issues_ contains the Order IDs, customer names and the issue reason (process variable = _explanation_) of orders in which an issue was detected by the DMN Table DMN table [Order Validation](#order-validation). 
+The sheet _Orders with Issues_ contains the Order IDs, customer names and the issue reason (process variable = _explanation_) of orders in which an issue was detected by the DMN Table [Order Validation](#order-validation). 
 
 ![Orders with Issues](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/gs_orders_with_issues.jpg "Google Sheets - Orders with Issues")
 
@@ -262,7 +262,7 @@ Entries are added through the Integromat Scenario [Update issue list](#update-is
 
 ###### Ingredient List
 
-The sheet _Ingredient List_ represents the ingredients and its quantity required to produce one unit of a product. Ingredients which have the value _All_ for the attribute _Product_ are required for all of the three different products.
+The sheet _Ingredient List_ represents the ingredients and its quantity required to produce one unit of a product. Ingredients which have the value _All_ for the attribute _Product_ are required for all of the three products.
 
 ![Ingredient List](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/GoogleSheets-IngredientList.PNG "Google Sheets - Ingredient List")
 
@@ -274,7 +274,7 @@ Two different Integromat Data stores were created for the following data:
 
 ###### Orders
 
-The order data store contains all records, which have been validated, either just by the [Order Validation](#order-validation), or addtionally with the help of the chatbot.
+The order data store contains all records, which have been validated, either just by the [Order Validation](#order-validation), or additionally with the help of the chatbot.
 
 ![Ingredient Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-orderRecords_ERD.PNG "Integromat - orderRecords Data Store ERD")
 
@@ -282,7 +282,7 @@ Each row represents an order as shown in the example using test data:
 
 ![Ingredient Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-orderRecords.PNG "Integromat - orderRecords Data Store")
 
-New order are added to the data store with the Webhook [Add Order to Database](#add-order-to-database). Once the order has been fulfilled, the order is marked as completed by the Webhook [Mark order as complete](#mark-order-as-complete).
+Valid orders are added to the data store with the Webhook [Add Order to Database](#add-order-to-database). Once the order has been fulfilled, the order is marked as completed by the Webhook [Mark order as complete](#mark-order-as-complete).
 
 ###### Ingredient Stock
 
@@ -302,7 +302,7 @@ The image below shows how the data store looks like once in operation:
 
 ![Ingredient Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-IngredientStock.PNG "Integromat - IngredientStock Data Store")
 
-During the process no new entries are ever created to the data store. Instead the _quantityInStock_ attribute is continuously reduced whenever quantities are removed to fulfill an order ([Reserve Ingredients](#reserve-ingredients)), or enlargened whenever the stock is replenished ([Reorder Stock](#reorder-stock)).
+During the process no new entries are ever created to the data store. Instead the _quantityInStock_ attribute is continuously reduced whenever quantities are removed to fulfill an order ([Reserve Ingredients](#reserve-ingredients)), or increased whenever the stock is replenished ([Reorder Stock](#reorder-stock)).
 
 #### Decision tables
 
@@ -310,11 +310,11 @@ During the process no new entries are ever created to the data store. Instead th
 
 It would be easy to assume that all orders that reach the workflow engine are valid since the web shop enforces a multitude of checks and rules to ensure order validity. However, in order to learn as much as possible about potential uses of the tools at hand, the decision was made to do part of the order validation within Camunda.
 
-The decision table _Order Validation_ checks whether DigiBakery is capable of fulfilling the customer's wishes. The initial drafts of this DMN table were considerably more complex and included components which made production capability conditional on the remaining time until the order due date. However, this lead to numerous problems since no ERP component was availble to keep track of the passing of time or more precisely the passing of days, which would have been necessary for certain rules and timer-events. Hence, in the _Order Validation_ was set up as follows:
+The decision table _Order Validation_ checks whether DigiBakery is capable of fulfilling the customers wishes. The initial drafts of this DMN table were considerably more complex and included components which made production capability conditional on the remaining time until the order due date. However, this lead to numerous problems since no ERP component was availble to keep track of the passing of time or more precisely the passing of days, which would have been necessary for certain rules and timer events. Hence, in the _Order Validation_ was set up as follows:
 
 ![Order Validation](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/DMN_Order_Validation_cropped.jpg "DMN Table - Order Validation")
 
-In essence, the table checks whether the ordered quantities remain below the maximum quantities for each product. Because the web shop is simulated with a google form and, hence, no restrictions are applied to the user order in the front-end, it is theoretically possible that the quantities of a particular order exceed the maximum quantities for more than one product and thus more than one rule of the DMN table would be "hit". This is why the hit policy "first" was selected as to ensure that exactly one issue explanation is generated and passed along to the further tasks and to the chatbot. With this simplified approach it became viable to operationalise the whole process flow for incident management including the chatbot. So this can be seen as a successful "proof-of-concept" but there surely lies a lot of potential for improvement an expansion in this decision logic.
+In essence, the table checks whether the ordered quantities remain below the maximum quantities for each product. Because the web shop is simulated with a Google Form and, hence, no restrictions are applied to the user order in the front-end, it is theoretically possible that the quantities of a particular order exceed the maximum quantities for more than one product and thus more than one rule of the DMN table would be "hit". This is why the hit policy "first" was selected to ensure that exactly one issue explanation is generated and passed along to the further tasks and to the chatbot. With this simplified approach it became viable to operationalise the whole process flow for incident management including the chatbot. So this can be seen as a successful "proof-of-concept" but there surely lies a lot of potential for improvement an expansion in this decision logic.
 
 
 ##### Determine if reorder required
@@ -327,15 +327,15 @@ In order to determine whether a reorder is necessary a decision table was create
 - Sugar: 9000 g
 - Flour: 10000 g
 
-A total of 32 rules were created, covering all possible situations in which between 0 and all five ingredients need to be reordered. An example of the first few rules are shown in the figure below:
+A total of 32 rules were created, covering all possible situations in which between zero and all five ingredients need to be reordered. An example of the first few rules are shown in the figure below:
 
 ![Determine if reorder required](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-DMN-ReorderStock_1.PNG "Determine if reorder required")
 
-The second figure shows possible outputs from the decision table. In every situation, a total of six variables are generated as output. The first one (_Reorder?_) determines if a reorder is necessary (used for the process flow within the subprocess [Reorder Stock](#reorder-stock). This is always true when it is necessary to reorder an ingredient. The other five variables are linked to the five ingredients, specifying whether the ingredient has to be reordered.
+The second figure shows possible outputs from the decision table. In every situation, a total of six variables are generated as output. The first one (_Reorder?_) determines if a reorder is necessary (used for the process flow within the subprocess [Reorder Stock](#reorder-stock)). This is always _TRUE_ when it is necessary to reorder an ingredient. The other five variables are linked to the five ingredients, specifying whether the ingredient has to be reordered.
 
 ![Determine if reorder required](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/SP-DMN-ReorderStock_2.PNG "Determine if reorder required")
 
-Importantly to mention hereby, is the fact that only five ingredients are managed within our stock database. Therefore, the number of rules in the decision table remains rather small. In a real-world situation however, a stock database can contain 100+ ingredients. As a result, the decision table would have to contain an extremely high number of rules. Usually in this situation an ERP / Rule-based system is used to automate this part. The decision table developed in this situation is therefore simply a proof of concept on how it could work but is not really suitable for real-world scenarios.
+Importantly to mention hereby, is the fact that only five ingredients are managed within our stock database. Therefore, the number of rules in the decision table remains rather small. In a real-world situation however, a stock database can contain 100+ ingredients. As a result, the decision table would have to contain an extremely high number of rules. Usually in this situation an ERP / Rule-based system is used to automate this part. The decision table developed in this situation is therefore simply a proof of concept on how it could work, but is not really suitable for real-world scenarios.
 
 #### Integromat Webhooks
 
@@ -389,15 +389,15 @@ The integromat scenario _Update issue list_ is called by the service task [Add o
 
 ![Update issue list](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Update_issue_List_and_notify_customer.jpg "Integromat Scenario - Update Issue List")
 
-The scenario starts with a custom webhook which expects a json file with the three variables _orderId_, _name_ and _explanation_. The communication between Camunda and this webhook is documented under [Add order to issue list and notify customer](#add-order-to-issue-list-afthend-notify-customer).
+The scenario starts with a custom webhook which expects a JSON file with the three variables _orderId_, _name_ and _explanation_. The communication between Camunda and this webhook is documented under [Add order to issue list and notify customer](#add-order-to-issue-list-and-notify-customer).
 
-The second module of the scenario adds a new row to the google sheet [Orders with Issues](#orders-with-issues) and fills the three variables _orderId_, _name_ and _explanation_ that the webhook received in the coloumns A, B & C respectively of that newly created row. 
+The second module of the scenario adds a new row to the Google Sheet [Orders with Issues](#orders-with-issues) and fills the three variables _orderId_, _name_ and _explanation_ that the webhook received in the columns A, B & C respectively of that newly created row. 
 
-Module three and four of this scenario are needed to automatically generate a an email to the customer in order to inform him or her about the issue that arose with the order the he or she placed. Hence, the thrid module takes the _orderId_ and searches a fitting row in the google sheet [Incoming Orders](#incoming-orders). The fourth module can now use the data from cells in that row as building blocks for the email that is generated and sent to the customer. The following picture shows the parameters that were set for said fourth module.
+Module three and four of this scenario are needed to automatically generate an email to the customer in order to inform about the issue which arose with the order that was placed. Therefore, the third module takes the _orderId_ and looks for the corresponding row in the Google Sheet [Incoming Orders](#incoming-orders). The fourth module uses the data from cells in that row as building blocks for the email that is generated and sent to the customer. The following picture shows the parameters that were set for the said fourth module.
 
 ![Update issue list](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Issue_Email_module.jpg "Integromat Scenario - Update Issue List - Gmail Module")
 
-Perhaps most importantly, the email address of the customer is read from the google sheet [Incoming Orders](#incoming-orders). But also many other fields are used such as the orderID, the customers name and details of the original order. 
+Perhaps most importantly, the email address of the customer is read from the Google Sheet [Incoming Orders](#incoming-orders). But also many other fields are used such as the orderID, the customers name and details of the original order. 
 
 Furthermore the link to the [DigiBakery Concierge](https://digibakery-concierge.herokuapp.com/) (the deployed version of the [Chatbot](#chatbot)) is hard coded as must always be included in order to guide the customer to its location and to allow him or her to access it when he or she finds the time to do so.
 
@@ -413,7 +413,7 @@ Identical to [Get order details and send confirmation](#get-order-details-and-se
 
 ![Add Order to Database](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-AddOrderToDB_DataStore.PNG "Add Order to Database")
 
-The retrieved cells are used as inputs to create a new entry to the data store. Logically, the attribute _completed_ is set to no by default.
+The retrieved cells are used as inputs to create a new entry to the data store. Logically, the attribute _completed_ is set to _false_ by default, as the order has not been fulfilled yet at that stage.
 
 ![Add Order to Database](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-AddOrderToDB_Response.PNG "Add Order to Database")
 
@@ -443,15 +443,15 @@ An example of the Webhook response is demonstrated below using Postman:
 
 ##### Reserve Ingredient Quantities in Stock
 
-Once the required quantities of each ingredient to fulfill the order has been calculated by the Integromat Scenario [Convert Order to Ingredients Quantities](#convert-order-to-ingredient-quantities), the next step is to reserve these quantities from the stock to avoid conflicts. This is done by using the scenario depicted below:
+Once the required quantities of each ingredient to fulfill the order have been calculated by the Integromat Scenario [Convert Order to Ingredients Quantities](#convert-order-to-ingredient-quantities), the next step is to reserve these quantities from the stock to avoid conflicts. This is done by using the scenario depicted below:
 
 ![Reserve Ingredient Quantities from Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-ReserveIngredients.PNG "Reserve Ingredient Quantities - Integromat Scenario")
 
-As input to the Webhook, coming from the subprocess [Reserve Ingredients](#reserve-ingredients), is a list with all quantities required. An example is shown below using Postman.
+As input to the Webhook, coming from the process [Reserve Ingredients](#reserve-ingredients), is a list with all quantities required. An example input is shown below using Postman.
 
 ![Reserve Ingredient Quantities from Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-ReserveIngredients_Input.PNG "Reserve Ingredient Quantities - Input")
 
-This list is used to subtract the quantities from the data store. Multiple _IF()_ statements were combined to make sure that the quantities are subtracted from the corresponding ingredient level, and is shown in the Figure below. No output is generated in the webhook response as the subprocess ends after this step.
+This list is used to subtract the quantities from the data store. Multiple _IF()_ statements were combined to make sure that the quantities are subtracted from the corresponding ingredient level, and is shown in the Figure below. No output is generated in the webhook response as the process [Reserve Ingredients](#reserve-ingredients) ends after this step.
 
 ![Reserve Ingredient Quantities from Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-ReserveIngredients_Update.PNG "Reserve Ingredient Quantities - Datastore update")
 
@@ -471,7 +471,7 @@ The webhook response from the scenario is demonstrated using Postman in the imag
 
 ##### Replenish Stock
 
-Once the stock quantities have been reordered manually, the next step is to update the stock levels accordingly in the database. This is done using the Integromat Scenario displayed below:
+Once the stock quantities have been reordered and received by the shop assistant, the next step is to update the stock levels accordingly in the database. This is done using the Integromat Scenario displayed below:
 
 ![Replenish Stock](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-ReplenishStock.PNG "Replenish Stock - Integromat Scenario")
 
@@ -485,11 +485,11 @@ Depending on whether the quantity had to be reordered, the data store tool of In
 
 ##### Mark order as complete
 
-When the order been fulfilled, the last step in the process is to mark the order as complete. By using the following Integromat scenario with the order ID as input (identical as shown in LINK):
+When the order been fulfilled, the last step in the process is to mark the order as complete. By using the following Integromat scenario with the order ID as input (identical as shown in [Convert Order to Ingredient Quantities](#convert-order-to-ingredient-quantities)):
 
 ![Mark order as complete](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat-MarkOrderComplete.PNG "Mark order as complete - Integromat Scenario")
 
-The scenario retrieves the data record from LINK, based on the provided order ID. The data record is modified by setting the completed attribute to _Yes_. There is no specific output response generated, as the overall process will come to end after this Webhook.
+The scenario retrieves the data record from [Orders](#orders), based on the provided order ID. The data record is modified by setting the completed attribute to _true_. There is no specific output response generated, as the main process will come to end after this Webhook.
 
 ##### Chatbot fulfillment
 
@@ -497,7 +497,7 @@ The integromat scenario _Chatbot fulfillment_ helps the [Chatbot](#chatbot) to f
 
 ![Chatbot fulfillment](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment.jpg "Chatbot fulfillment - Scenario Structure Overview")
 
-A single custom webhook is used as a common entry point for all requests of the [Chatbot](#chatbot). Afterwards a router is employed divide the further steps of the scenario in multiple branches. Filters are used to make sure that only one (and of course the right one) branch of the scenario is executed. For this we make use of the intent name that is detected by dialog flow (as further described in the dedicated [Chatbot](#chatbot) section) and received by the webhook of this scenario. The following picture shows an example of such a filter to select the right branch after the router.
+A single custom webhook is used as a common entry point for all requests of the [Chatbot](#chatbot). Afterwards a router is employed divide the further steps of the scenario in multiple branches. Filters are used to make sure that only one (and of course the right one) branch of the scenario is executed. For this we make use of the intent name that is detected by Dialogflow (further described in the dedicated [Chatbot](#chatbot) section), and received by the webhook of this scenario. The following picture shows an example of such a filter to select the right branch after the router:
 
 ![Chatbot fulfillment](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Chatbot_Fulfilment_Branch_Filter.jpg "Chatbot fulfillment - Filters to select path after Router (example)")
 
@@ -518,35 +518,35 @@ After the webhook was called and the router was passed as described in the previ
 
 The filter on this branch of the scenario checks whether the display name of the intent, which Dialogflow sent to the scenario's webhook, is equalt to _Incident Retriever_. 
 
-If this is the case the first module of this branch is activated. It uses the OrderID which the user gave as input during his conversation with the [Chatbot](#chatbot) to select a row from the google sheet [Orders with Issues](#orders-with-issues). 
+If this is the case the first module of this branch is activated. It uses the order ID, which the customer provided as input during the conversation with the [Chatbot](#chatbot), to select a row from the Google Sheet [Orders with Issues](#orders-with-issues). 
 
-Then, the next module is activated which again reads from a row in a google sheet. However this time the google sheet [Issue-Resolution Mapping](#issue-resolution-mapping) is consulted. The module uses the issue annotation which was found in the previous module to select a row in the google sheet [Issue-Resolution Mapping](#issue-resolution-mapping).
+Then, the next module is activated which again reads from a row in the Google Sheet. However this time the Google Sheet [Issue-Resolution Mapping](#issue-resolution-mapping) is consulted. The module uses the issue annotation which was found in the previous module to select a row in the Google Sheet [Issue-Resolution Mapping](#issue-resolution-mapping).
 
 Finally the third module, generates a webhook response by inserting elements from both previously searched google sheets ([Orders with Issues](#orders-with-issues) & [Issue-Resolution Mapping](#issue-resolution-mapping)) into a response template which is shown in the picture below.
 
 ![Fulfillment Incident Retriever Intent](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Webhook_Response_Incident_Retriever.jpg "Chatbot fulfillment - Incident Retriever Intent - Webhook Response")
 
-The response is sent in json format (see parameters in the header fields). Within the body the object _fulfillmentText_ is defined in order to let Dialogflow know, that it should use the webhook response as an answer to the active intent.
+The response is sent in JSON format (see parameters in the header fields). Within the body, the object _fulfillmentText_ is defined in order to let Dialogflow know, that it should use the webhook response as an answer to the active intent.
 
 ###### Fulfillment Resolution Intents (example)
 
-This section focusses on the part of the chatbot fulfillment integromat scenario which enables the fulfillment of the [Chatbot](#chatbot) intents which resolve the issue for the customer by adjusting the order and sending a message to camunda. Their display names are _Incident Retriever - Reduce-to-150-sandwiches_, _Incident Retriever - reduce to 450 croissants_ and _Incident Retriever - *reduce to 300 pastries*_. This part is highlighted in the picture below.
+This section focusses on the part of the chatbot fulfillment Integromat Scenario which enables the fulfillment of the [Chatbot](#chatbot) intents which resolve the issue for the customer by adjusting the order and sending a message to Camunda. Their display names are _Incident Retriever - Reduce-to-150-sandwiches_, _Incident Retriever - reduce to 450 croissants_ and _Incident Retriever - *reduce to 300 pastries*_. This part is highlighted in the picture below.
 
 ![Fulfillment Resolution Intents (example)](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Resolution_Intents.jpg "Chatbot fulfillment - Resolution Intents")
 
 After the webhook was called and the router was passed as described in the previous section [Chatbot fulfillment](#chatbot-fulfillment), the continuing branch is selected based on the filters which are placed on each branch. The filters are also described more in-depth in the aforementionned section [Chatbot fulfillment](#chatbot-fulfillment). 
 
-All three branches of this type have the same structure. Firstly, the google sheet [Incoming Orders](#incoming-orders) is opened and the _OrderID_ which the user gave as input during his conversation with the [Chatbot](#chatbot), is used to select the right row. 
+All three branches of this type have the same structure. Firstly, the Google Sheet [Incoming Orders](#incoming-orders) is opened and the _OrderID_ which the user gave as input during his conversation with the [Chatbot](#chatbot), is used to select the corresponding row.
 
-The next module _update a row_ opens the same google sheet and updates the row which was selected by the previous module by re-using its _Row number_. The picture shows an example of the parameters in such a module.
+The next module _update a row_ opens the same Google Sheet and updates the row which was selected by the previous module by re-using its _Row number_. The picture shows an example of the parameters in such a module.
 
 ![Fulfillment Resolution Intents (example)](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Resolution_Intents_Update_Row.jpg "Chatbot fulfillment - Resolution Intents - Module Update a Row")
 
 The only difference between the three branches lies in the values for the fields _Sandwich Quantitiy_, _Croissant Quantity_ & _Pastry Quantity_. Each branch sets a different product to its maximum capacity because these branches resolve a situation where a customer has ordered more of a given product than DigiBakery can produce. 
 
-In all three of these branches the update a row_ module sets the _OrderStatus_ to _Resolved_ because the issue is resolved after the execution and the process instance can continue. In order to let Camunda know that the process can continue the third module sends an http-request to the intermediat message-event (catching) with the name _m_chatbotCallback_. The content of this module (or the content of the http-request if you like) is described under [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message). 
+In all three of these branches the update a row_ module sets the _OrderStatus_ to _Resolved_ because the issue is resolved after the execution and the process instance can continue. In order to let Camunda know that the process can continue the third module sends a HTTP request to the intermediate message event (catching) with the name _m_chatbotCallback_. The content of this module (or the content of the HTTP request) is described under [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message). 
 
-Finally the last module sends a response back to Dialogflow which contains a _fulfillmentText_ object that Dialogflow can use as a response to the user's intent. 
+Finally, the last module sends a response back to Dialogflow which contains a _fulfillmentText_ object that Dialogflow can use as a response to the user's intent. 
 
 ![Fulfillment Resolution Intents (example)](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Resolution_Intents_Webhook_Response.jpg "Chatbot fulfillment - Resolution Intents - Webhook Response")
 
@@ -558,9 +558,9 @@ This section focusses on the part of the chatbot fulfillment integromat scenario
 
 After the webhook was called and the router was passed as described in the previous section [Chatbot fulfillment](#chatbot-fulfillment), the continuing branch is selected based on the filters which are placed on each branch. The filters are also described more in-depth in the aforementionned section [Chatbot fulfillment](#chatbot-fulfillment). 
 
-The first module works exactly like the first module in the [Fulfillment Resolution Intents (example)](#fulfillment-resolution-intents-(example)) as it uses the _OrderID_, which the user typed in during the interaction with the chatbot, to select a row from the google sheet [Incoming Orders](#incoming-orders).
+The first module works exactly like the first module in the [Fulfillment Resolution Intents (example)](#fulfillment-resolution-intents-(example)) as it uses the _OrderID_, which the customer provided during the interaction with the chatbot, to select a row from the Google Sheet [Incoming Orders](#incoming-orders).
 
-The second module also works nearly exactly like in the [Fulfillment Resolution Intents (example)](#fulfillment-resolution-intents-(example)). Again the _Row number_ from the preceding module is used. However, none of the product quantitiy fields is updated and the _OrderStatus_ is not set to _Cancelled_ instead of resolved.
+The second module also works nearly exactly like in the [Fulfillment Resolution Intents (example)](#fulfillment-resolution-intents-(example)). Again the _Row number_ from the preceding module is used. However, none of the product quantitiy fields is updated and the _OrderStatus_ is now set to _Cancelled_ instead of _Resolved_.
 
 ![Fulfillment Cancellation Intent](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Cancellation_Intent_Update_Row.jpg "Chatbot fulfillment - Cancellation Intent - Module Update a Row")
 
@@ -568,7 +568,7 @@ The third module sends a message to the intermediate message event _m_chatbotCal
 
 ![Fulfillment Cancellation Intent](https://github.com/DigiBP/DigiBP_Feta/blob/master/src/main/resources/images/Integromat_Structure_Chatbot_Fulfillment_Cancellation_Intent_HTTP_Callback.jpg "Chatbot fulfillment - Cancellation Intent - Callback to Camunda")
 
-More details about the callback interaction between the integromat scenario and Camunda can be found under [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message). 
+More details about the callback interaction between the Integromat Scenario and Camunda can be found under [Incident management chatbot and callback message](#incident-management-chatbot-and-callback-message). 
 
 Finally the last module sends a response back to Dialogflow which contains a _fulfillmentText_ object that Dialogflow can use as a response to the user's intent. 
 
@@ -580,7 +580,7 @@ Basics:
 
 * The chatbot is implemented using Dialogflow. 
 * It is deployed as a Heroku app and can be accessed via the web-link [DigiBakery Concierge](https://digibakery-concierge.herokuapp.com/).
-* It is initiated by customers who receive it's link via email after the service task documented under [Add order to issue list and notify customer](#add-order-to-issue-list-afthend-notify-customer) was executed.
+* It is initiated by customers who receive the link via email after the service task documented under [Add order to issue list and notify customer](#add-order-to-issue-list-afthend-notify-customer) was executed.
 
 The basic structure of intents is setup as follows:
 
@@ -596,5 +596,3 @@ The basic structure of intents is setup as follows:
 
 * The three follow-up intents _Incident Retriever - *reduce to 300 pastries*_, _Incident Retriever - reduce to 450 croissants_ and _Incident Retriever - Reduce-to-150-sandwiches_ are activated if the user follows-up after the _Incident Retriever_ intent with the name of one of these follow-up intents. One of these intent names is suggested to the user in the response to the _Incident Retriever_ intent. Because it did not succeed in making sure that the _OrderID_ is transmitted in the context after the _Incident Retriever_ intent, these three intents each execute a prompt asking the user to provide the OrderID again. The prompts are written in a cuteish funny way to make sure that the user is not annoyed and maybe even entertained by the repeated request. The fulfillment is described under [Fulfillment Resolution Intents (example)](#fulfillment-resolution-intents-(example)). The response is also generated as part of the fulfillment scenario in Integromat.
 * The _Incident Retriever - Cancel_ intent is activated if the user follows-up after the _Incident Retriever_ intent with "I want to cancel my order" or something similar. Because we did not succeed making sure that the _OrderID_ is transmitted in the context after the _Incident Retriever_ intent, this intent executes a prompt asking the user to provide the OrderID again. The prompt is written in a very polite way and lets the chatbot tell the user "I want to be sure that I delete the right order. Can you give me your Order-ID again?". The fulfillment is described under [Fulfillment Cancellation Intent](#fulfillment-cancellation-intent). The response is also generated as part of the fulfillment scenario in Integromat.
-
-
