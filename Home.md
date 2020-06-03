@@ -4,7 +4,7 @@
 - [Introduction](1-Introduction)
 - [AS-IS Process](2-AS-IS)
 - [TO-BE Process](3-TO-BE)
-- [Continual Improvement Potentials](4-Continual-Improvement-Potentials)
+- [Improvement Potentials](4-Improvement-Potentials)
 
 ### Links
 - Process Deployment on Heroku:
