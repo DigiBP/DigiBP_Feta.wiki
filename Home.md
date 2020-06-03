@@ -7,6 +7,8 @@
 - [Improvement Potentials](4-Improvement-Potentials)
 
 ### Links
-- Process Deployment on Heroku:
+- Process Deployment on Heroku: https://digibp-feta.herokuapp.com/
 - Chatbot Deployment on Heroku: https://digibakery-concierge.herokuapp.com
-- Camunda BPMN / DMN Files: https://github.com/DigiBP/DigiBP_Feta/tree/master/src/main/resources/modelling
+- Camunda BPMN Files: https://github.com/DigiBP/DigiBP_Feta/tree/master/src/main/resources/modelling
+- Camunda DMN Files: https://github.com/DigiBP/DigiBP_Feta/tree/master/src/main/resources
+- Powerpoint Presentation File: 
