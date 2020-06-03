@@ -7,6 +7,15 @@
 
 ### Incremental Improvement Potentials
 
+The developed process for the bakery still has many potentials for further development. A list of all these potentials are shown below:
+
+- Handling incoming orders:
+  - As already touched in the previous chapters, in a real-world situation one would assume that all validity checks are already made, before the customer can even place the order. This would therefore, make the caputuring of incoming orders in the Google Sheet obsolete. A recommendation is therefore, to develop a competent web shop. As result of this, the first few tasks of the main process would need to be reworked.
+- Reordering:
+  - The process of reordering stock ingredients currently requires the user to manually reorder the goods in predefined bulk quantities from the suppliers. Once it is confirmed that all suppliers are fully digitalized an interface to their systems could be created in order to trigger the reorders automatically. This would be ideally realised with ERP systems.
+- Chatbot:
+  - The chatbot currently experiences difficulties with parsing the provided order ID throughout the whole conversation with the customer. By resolving this, the customer would experience an even smoother communication flow.
+  - As mentioned for the handling of incoming orders, if the order validation is already conducted in the web shop, the chatbot would have no need to further modify orders. Therefore, theoretically the chatbot would become unused and could potentially be removed. However, it could still serve a purpose in order to help customer wanting to make last minute changes and therefore the removal should be considered carefully.
 
 ### Continual Improvement Potentials
 
