@@ -230,7 +230,7 @@ A further step towards digitalization would be to completely automate the stock 
 
 #### Data storage
 
-Two different types of data storage are used within this project: Google Sheets and Integromat Data stores.
+Two different types of data storage are used within this project: Google Sheets and Integromat Data stores. Not that especially for the Integromat Data stores, from a database perspective these tables would have to be separated and fully normalized. However, as this is not the focus in this project this did not take place for simplicity reasons.
 
 ##### Google Sheets
 
