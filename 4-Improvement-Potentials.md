@@ -10,7 +10,7 @@
 The developed process for the bakery still has many potentials for further development. A list of all these potentials are shown below:
 
 - Handling incoming orders:
-  - As already touched in the previous chapters, in a real-world situation one would assume that all validity checks are already made, before the customer can even place the order. This would therefore, make the caputuring of incoming orders in the Google Sheet obsolete. A recommendation is therefore, to develop a competent web shop. As result of this, the first few tasks of the main process would need to be reworked.
+  - As already touched in the previous chapters, in a real-world situation one would assume that all validity checks are already made, before the customer can even place the order. This would therefore, make the capturing of incoming orders in the Google Sheet obsolete. A recommendation is therefore, to develop a competent web shop. As result of this, the first few tasks of the main process would need to be reworked.
 - Reordering:
   - The process of reordering stock ingredients currently requires the user to manually reorder the goods in predefined bulk quantities from the suppliers. Once it is confirmed that all suppliers are fully digitalized an interface to their systems could be created in order to trigger the reorders automatically. This would be ideally realised with ERP systems.
 - Chatbot:
